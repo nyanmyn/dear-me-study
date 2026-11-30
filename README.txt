@@ -1,15 +1,19 @@
-# Dear me ♡ v6
+Dear me ♡ v6 修正版
 
-## v6で追加した機能
-- 勉強量グラフを過去7日・30日・90日・全期間・指定期間で切替
-- 過去の勉強記録を日付・量・単位の編集、削除
-- 定期テスト・模試は複数教科を選択し、教科ごとに得点・満点・目標点・偏差値・順位を記録
-- 参考書の周回（1周目、2周目、3周目…）ごとの進捗管理
-- 参考書・テスト記録・志望校データの編集・削除
-- 既存の課題編集機能も維持
+更新内容
+- 今日の目標達成時にお祝いメッセージを表示
+- STUDYの進捗を「＋ 1ページ終わった！」のように1つずつ記録
+- 1つ戻す操作も当日の勉強量記録に反映
+- テスト記録フォームの保存を妨げていた非表示必須項目を修正
+- EXAMの情報を見やすいカード表示に整理
+- MY BOOKSの目標終了日を日本語の日付で表示
+- 既存の保存キー dearMeTasks / dearMeEffort / dearMeBooks / dearMeExams / dearMeRecords は維持
 
-## 更新方法
-ZIPを解凍し、リポジトリ直下のファイルを置き換えてCommit changesしてください。
+GitHub Pagesへの反映
+1. ZIPを解凍する
+2. 中の dear-me-v6-update フォルダを開く
+3. フォルダ内のファイル（index.html、sw.js、manifest.webmanifest、icon-192.png、icon-512.png、README.txt）をGitHubリポジトリの一番上の階層へアップロードし、既存ファイルを置き換える
+4. Commit changes
+5. 公開後、サイトを再読み込みする。更新確認URL: https://nyanmyn.github.io/dear-me-study/?v=6.2
 
-## 保存データ
-既存のlocalStorageキー dearMeTasks / dearMeEffort / dearMeBooks / dearMeExams / dearMeRecords を維持し、既存データを読み込んで拡張します。ブラウザのサイトデータを消さないでください。
+注意：フォルダごとアップロードせず、中のファイルをリポジトリ直下に置いてください。
