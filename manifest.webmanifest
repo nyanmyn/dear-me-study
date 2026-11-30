@@ -1,7 +1,7 @@
 {
   "name": "Dear me ♡ Study Room",
   "short_name": "Dear me ♡",
-  "start_url": "./",
+  "start_url": "./#home",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",
