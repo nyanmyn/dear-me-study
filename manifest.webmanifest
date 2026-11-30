@@ -3,8 +3,8 @@
   "short_name": "Dear me ♡",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#080708",
-  "theme_color": "#f8e8ef",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "lang": "ja",
   "icons": [
     {
