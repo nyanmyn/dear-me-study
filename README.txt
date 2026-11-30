@@ -1,20 +1,15 @@
-# Dear me ♡ v5
+# Dear me ♡ v6
 
-## v5で追加した機能
-- HOME / STUDY / RECORD / EXAM / ANALYSIS の5ページ構成と画面下部ナビゲーション
-- HOMEに今日の勉強量目標（ページ・問・枚など）を保存する機能
-- RECORDに科目別得点率の折れ線グラフ、模試偏差値の推移グラフを追加
-- 同じ教科の前回記録との差、目標点との差を表示
-- 模試記録の種類と任意の目標点を記録可能
-- EXAMに志望校の目標偏差値を登録する欄を追加
-- 模試偏差値2回以上・目標偏差値・入試日が揃った場合のみ合格可能性の参考目安を表示
-- ANALYSISに教科別得点率、教材進捗、課題完了数、直近14日の勉強記録日数を表示
-
-## 保存データについて
-既存の localStorage キー dearMeTasks / dearMeEffort / dearMeBooks / dearMeExams / dearMeRecords を維持します。新しい今日の目標は dearMeDailyGoal に保存します。既存データは削除・初期化しません。
+## v6で追加した機能
+- 勉強量グラフを過去7日・30日・90日・全期間・指定期間で切替
+- 過去の勉強記録を日付・量・単位の編集、削除
+- 定期テスト・模試は複数教科を選択し、教科ごとに得点・満点・目標点・偏差値・順位を記録
+- 参考書の周回（1周目、2周目、3周目…）ごとの進捗管理
+- 参考書・テスト記録・志望校データの編集・削除
+- 既存の課題編集機能も維持
 
 ## 更新方法
-ZIPを解凍し、index.html / manifest.webmanifest / sw.js / icon-192.png / icon-512.png を GitHub リポジトリ dear-me-study の直下へアップロードして既存ファイルを置き換え、Commit changes してください。GitHub Actionsの完了後、iPhoneでアプリを開き直してください。Service Workerキャッシュ名は dear-me-v5 です。
+ZIPを解凍し、リポジトリ直下のファイルを置き換えてCommit changesしてください。
 
-## 合格可能性の目安について
-この表示は模試偏差値と志望校の目標偏差値、入試までの日数、教材進捗、勉強記録日数を使った参考指標です。統計的な合格確率ではなく、合格を保証しません。必要なデータが不足している場合は表示しません。
+## 保存データ
+既存のlocalStorageキー dearMeTasks / dearMeEffort / dearMeBooks / dearMeExams / dearMeRecords を維持し、既存データを読み込んで拡張します。ブラウザのサイトデータを消さないでください。
