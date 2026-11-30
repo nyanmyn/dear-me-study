@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8e8ef">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dear me ♡">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Dear me ♡</title>
+<style>
+:root{--pink:#b0527d;--rose:#d995b4;--pale:#faedf3;--paper:#fff9fc;--ink:#171317;--muted:#786c74;--line:#e8cbd9;--gray:#f0eaf0;--green:#78977e}
+*{box-sizing:border-box}body{margin:0;background:#080708;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;padding:env(safe-area-inset-top) 14px calc(28px + env(safe-area-inset-bottom));}
+.app{max-width:620px;margin:0 auto;border:1px solid #d9a9c2;border-radius:30px;padding:15px;background:#090809;min-height:100vh}
+.eyebrow{text-align:center;color:#c47b9e;letter-spacing:.15em;font-size:11px;margin:7px 0 13px}
+.hero{background:var(--pale);border-radius:25px;text-align:center;padding:23px 12px 20px;color:var(--pink);margin-bottom:15px}
+.hero h1{font-size:31px;letter-spacing:.02em;margin:0 0 6px;font-weight:800}.hero p{font-size:18px;font-weight:700;margin:0 0 9px}.decor{font-size:20px;letter-spacing:.18em}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:15px}.stat{border-radius:23px;background:#fff5f9;padding:17px 20px;color:var(--pink);min-height:106px}.stat.done{background:#f1edf2;color:#655964}.num{font-size:39px;font-weight:750;line-height:1.2}.stat small{display:block;margin-top:12px;font-size:14px}
+.panel{background:var(--paper);border-radius:25px;padding:20px;margin-bottom:15px}.panel h2{font-size:21px;color:var(--pink);margin:0 0 15px}.field{margin:13px 0}.field label{display:block;color:#645a61;font-weight:650;font-size:14px;margin-bottom:7px}
+input,select{font:inherit;width:100%;border:1.5px solid #dfd2d9;border-radius:18px;background:#fff9fc;padding:13px 14px;color:#211b20;min-height:48px;outline:none}input:focus,select:focus{border-color:var(--rose)}
+.mode{display:flex;gap:9px;flex-wrap:wrap}.mode label{display:flex;align-items:center;gap:6px;font-weight:500;color:#211b20}.mode input{width:auto;min-height:auto;accent-color:#ad4d79}
+.hint{font-size:12px;color:#827780;margin:6px 0 0}.btn{border:0;border-radius:999px;padding:13px 18px;font:inherit;font-weight:700;cursor:pointer}.primary{background:var(--pink);color:white;width:100%;margin-top:7px}.secondary{background:#f1e8ee;color:#8c5570}.danger{border:1px solid #dc7777;color:#d45e62;background:transparent}.task-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.task-heading h2{margin:0}.task-list{display:grid;gap:12px;margin-top:15px}
+.task{border:1.5px solid #d9a9c2;border-radius:22px;padding:16px;background:#0a090a;color:#f8edf2}.task-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.category{color:#cf7da2;font-weight:750}.status{font-size:12px;border-radius:99px;padding:5px 10px;background:#332017;color:#ffad75}.status.complete{background:#1e3025;color:#a7d1ae}.task h3{font-size:18px;margin:13px 0 8px}.meta{color:#c9bdc5;font-size:13px;line-height:1.8}.progress-head{display:flex;justify-content:space-between;align-items:center;margin:15px 0 8px;font-weight:700}.percent{color:#d078a0;font-size:22px}.bar{height:12px;background:#f6e4ed;border-radius:99px;overflow:hidden}.fill{height:100%;background:#bf6590;border-radius:99px;transition:width .2s}.task-foot{display:flex;justify-content:space-between;color:#c6b7c0;font-size:12px;margin-top:9px}.task-actions{display:flex;gap:8px;margin-top:14px}.task-actions button{flex:1;padding:9px 12px}.empty{text-align:center;color:#b8a8b1;padding:22px 8px;line-height:1.8}
+.encourage{background:var(--pale);border-radius:24px;text-align:center;padding:20px 12px;color:var(--pink);margin:16px 0 4px}.encourage h2{font-size:20px;margin:0 0 8px}.encourage strong{display:block;font-size:19px;color:#211b20}.encourage p{margin:9px 0 0;font-size:13px}
+footer{text-align:center;color:#b48ba0;font-size:11px;padding:16px 0 4px}
+.hidden{display:none!important}
+@media(min-width:560px){.app{padding:22px}.hero{padding:28px}.hero h1{font-size:36px}}
+</style>
+</head>
+<body>
+<main class="app">
+<div class="eyebrow">♡ PINK RIBBON EDITION ♡</div>
+<header class="hero"><h1>୨୧ Dear me ♡ ୨୧</h1><p>STUDY ROOM</p><div class="decor">🎀 ♡ 🤍 💗 🤍 ♡ 🎀</div></header>
+<section class="stats">
+ <div class="stat"><div class="num" id="activeCount">0</div><small>進行中 ♡</small></div>
+ <div class="stat done"><div class="num" id="doneCount">0</div><small>完了 🤍</small></div>
+</section>
+<section class="panel" id="formPanel">
+<h2>🎀 NEW TASK</h2>
+<form id="taskForm">
+ <div class="field"><label for="subject">教科</label><select id="subject"><option>公共</option><option>国語</option><option>数学</option><option>英語</option><option>理科</option><option>社会</option><option>情報</option><option>その他</option></select></div>
+ <div class="field"><label for="taskName">提出物の名前</label><input id="taskName" placeholder="例：公共ワーク" required maxlength="70"></div>
+ <div class="field"><label for="deadline">提出期限（任意）</label><input id="deadline" type="date"></div>
+ <div class="field"><label>登録方法を選んでね ♡</label><div class="mode">
+  <label><input type="radio" name="mode" value="sheets" checked> 枚数で登録</label>
+  <label><input type="radio" name="mode" value="pages"> ページ範囲で登録</label>
+ </div></div>
+ <div id="sheetFields">
+ <div class="field"><label for="unit">数える単位</label><select id="unit"><option value="枚">枚</option><option value="問">問</option><option value="題">題</option><option value="単元">単元</option><option value="回">回</option><option value="個">個</option></select></div>
+ <div class="field"><label for="total">全部で何単位？</label><input id="total" type="number" min="1" max="9999" placeholder="例：10"></div>
+</div>
+ <div id="pageFields" class="hidden"><div class="field"><label>ページ範囲</label><div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center"><input id="pageStart" type="number" min="1" placeholder="開始"><span>〜</span><input id="pageEnd" type="number" min="1" placeholder="終了"></div><p class="hint">例：12〜25ページなら、12 と 25 を入力！</p></div></div>
+ <button class="btn primary" type="submit" id="submitBtn">＋ 追加する ♡</button>
+ <button class="btn secondary hidden" type="button" id="cancelEdit" style="width:100%;margin-top:8px">編集をキャンセル</button>
+</form>
+</section>
+<section class="panel" style="margin-top:15px">
+ <h2>♡ MY EFFORT GRAPH ♡</h2>
+ <p style="font-size:13px;color:#786c74;margin:-6px 0 12px">勉強した「量」を記録して、毎日のがんばりを見える化 🎀</p>
+ <div id="effortGraph" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;align-items:end;height:150px"></div>
+ <div style="display:flex;justify-content:space-between;color:#8b7b85;font-size:11px;margin-top:8px"><span>過去7日間</span><strong id="weeklyTotal" style="color:#b0527d">合計 0</strong></div>
+ <p class="hint">進捗を増やすと、その日に進めた枚数・ページ数・問題数などが自動で記録されるよ。</p>
+</section>
+<section style="padding:4px 2px 0">
+ <div class="task-heading"><h2 style="color:#f8edf2;font-size:20px;margin:0">୨୧ MY TASK LIST ୨୧</h2><span style="color:#c17b9b;font-size:12px">ONE STEP AT A TIME</span></div>
+ <div id="tasks" class="task-list"></div>
+</section>
+<section class="encourage"><h2>🎀 YOU CAN DO IT 🎀</h2><strong id="quote">一歩ずつで大丈夫だよ ♡</strong><p id="subquote">今日のあなたに、花まる100点 🤍</p></section>
+<footer>made with love ♡ Dear me</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const quotes=[
+["一歩ずつで大丈夫だよ ♡","今日のあなたに、花まる100点 🤍"],
+["5分だけでも、ちゃんと前進 ♡","小さな一歩が未来の自分を助けるよ 🎀"],
+["完璧じゃなくていい、続けたらえらい！","昨日の自分より、ほんの少しでOK 🤍"],
+["未来の私が、きっとありがとうって言うよ ♡","今できることを、ひとつだけ。"],
+["休むことも、がんばることのひとつ。","自分にやさしく、マイペースに 🎀"],
+["今日の分の『えらい』を受け取ってね！","ここまで読んだあなたも、もうえらい ♡"]
+];
+function dailyQuote(){const d=new Date();const i=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%quotes.length;$("quote").textContent=quotes[i][0];$("subquote").textContent=quotes[i][1]}
+let tasks=JSON.parse(localStorage.getItem("dearMeTasks")||"[]"), effortLogs=JSON.parse(localStorage.getItem("dearMeEffort")||"[]"), editing=null;
+function todayKey(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")}
+function addEffort(amount,unit){if(amount<=0)return;effortLogs.push({date:todayKey(),amount,unit});localStorage.setItem("dearMeEffort",JSON.stringify(effortLogs));}
+function renderGraph(){
+ const box=$("effortGraph");if(!box)return;
+ const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);const key=[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");days.push({key,label:["日","月","火","水","木","金","土"][d.getDay()]})}
+ const sums=days.map(day=>effortLogs.filter(x=>x.date===day.key).reduce((a,x)=>a+x.amount,0));
+ const max=Math.max(1,...sums),total=sums.reduce((a,b)=>a+b,0);
+ box.innerHTML=days.map((d,i)=>`<div style="height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;min-width:0"><span style="font-size:10px;color:#8b7b85">${sums[i]||""}</span><div style="width:100%;height:${Math.max(4,sums[i]/max*95)}px;background:${sums[i]?"linear-gradient(180deg,#d995b4,#b0527d)":"#f0e6ec"};border-radius:9px 9px 4px 4px"></div><span style="font-size:11px;color:#786c74">${d.label}</span></div>`).join("");
+ $("weeklyTotal").textContent="合計 "+total+" 単位";
+}
+function save(){localStorage.setItem("dearMeTasks",JSON.stringify(tasks));render()}
+function mode(){return document.querySelector('input[name="mode"]:checked').value}
+document.querySelectorAll('input[name="mode"]').forEach(r=>r.addEventListener("change",()=>{const p=mode()==="pages";$("sheetFields").classList.toggle("hidden",p);$("pageFields").classList.toggle("hidden",!p)}));
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){
+ renderGraph();
+ const active=tasks.filter(t=>!t.completed),done=tasks.filter(t=>t.completed);
+ $("activeCount").textContent=active.length;$("doneCount").textContent=done.length;
+ $("tasks").innerHTML=tasks.length?tasks.map(t=>{
+ const pct=t.total?Math.round(t.done/t.total*100):0;
+ return `<article class="task"><div class="task-top"><span class="category">${esc(t.subject)} ♡</span><span class="status ${t.completed?'complete':''}">${t.completed?'完了 🤍':'進行中 ♡'}</span></div>
+ <h3>${esc(t.name)}</h3><div class="meta">${t.deadline?'期限：'+esc(t.deadline):'期限：未設定'}<br>${t.mode==='pages'?`ページ：${t.start}〜${t.end}（全${t.total}ページ）`:`全${t.total}${esc(t.unit||"枚")}`}</div>
+ <div class="progress-head"><span>進捗バー 🎀</span><span class="percent">${pct}%</span></div><div class="bar"><div class="fill" style="width:${pct}%"></div></div>
+ <div class="task-foot"><span>${t.done}/${t.total}${t.mode==='pages'?'ページ':(t.unit||'枚')} 完了</span><span>${Math.max(0,t.total-t.done)} 残り ♡</span></div>
+ ${!t.completed?`<div class="field" style="margin:13px 0 0"><label for="progress-${t.id}" style="color:#d9cbd3">進んだ${t.mode==='pages'?'ページ数':(t.unit||'枚')}</label><input id="progress-${t.id}" type="number" min="0" max="${t.total}" value="${t.done}" inputmode="numeric" onchange="updateProgress('${t.id}',this.value)"></div>`:`<div style="color:#b5d5bb;font-size:13px;margin-top:12px">よくがんばったね！記録したよ ♡</div>`}
+ <div class="task-actions"><button class="btn secondary" onclick="editTask('${t.id}')">✎ 編集</button><button class="btn ${t.completed?'secondary':'primary'}" onclick="toggleDone('${t.id}')">${t.completed?'未完了に戻す':'完了にする ♡'}</button><button class="btn danger" onclick="deleteTask('${t.id}')">削除</button></div></article>`
+ }).join(""):'<div class="empty">まだ提出物はないよ ♡<br>最初のひとつを登録してみよう 🎀</div>';
+}
+window.updateProgress=(id,v)=>{const t=tasks.find(x=>x.id===id);if(!t)return;const next=Math.max(0,Math.min(t.total,Number(v)||0));const delta=next-t.done;if(delta>0)addEffort(delta,t.mode==='pages'?'ページ':(t.unit||'枚'));t.done=next;if(t.done===t.total){t.completed=true;t.completedAt=new Date().toISOString()}else{t.completed=false;t.completedAt=null}save()};
+window.toggleDone=id=>{const t=tasks.find(x=>x.id===id);if(!t)return;t.completed=!t.completed;if(t.completed){const remaining=t.total-t.done;if(remaining>0)addEffort(remaining,t.mode==='pages'?'ページ':(t.unit||'枚'));t.done=t.total;t.completedAt=new Date().toISOString()}else{t.done=Math.min(t.done,t.total-1);t.completedAt=null}save()};
+window.deleteTask=id=>{if(confirm("この提出物を削除する？")){tasks=tasks.filter(x=>x.id!==id);if(editing===id)resetForm();save()}};
+window.editTask=id=>{const t=tasks.find(x=>x.id===id);if(!t)return;editing=id;$("subject").value=t.subject;$("taskName").value=t.name;$("deadline").value=t.deadline||"";document.querySelector(`input[name="mode"][value="${t.mode}"]`).checked=true;document.querySelectorAll('input[name="mode"]').forEach(r=>r.dispatchEvent(new Event("change")));if(t.mode==="pages"){$("pageStart").value=t.start;$("pageEnd").value=t.end}else $("total").value=t.total;$("submitBtn").textContent="変更を保存 ♡";$("cancelEdit").classList.remove("hidden");$("formPanel").scrollIntoView({behavior:"smooth",block:"start"})};
+function resetForm(){$("taskForm").reset();editing=null;$("submitBtn").textContent="＋ 追加する ♡";$("cancelEdit").classList.add("hidden");document.querySelector('input[name="mode"][value="sheets"]').dispatchEvent(new Event("change"))}
+$("cancelEdit").onclick=resetForm;
+$("taskForm").addEventListener("submit",e=>{
+ e.preventDefault();const m=mode(),start=Number($("pageStart").value),end=Number($("pageEnd").value),total=m==="pages"?end-start+1:Number($("total").value);
+ if(!Number.isInteger(total)||total<1||total>9999){alert(m==="pages"?"ページ範囲を正しく入力してね ♡":"枚数を1以上で入力してね ♡");return}
+ if(m==="pages"&&(!Number.isInteger(start)||!Number.isInteger(end)||start<1||end<start)){alert("開始・終了ページを確認してね ♡");return}
+ const old=tasks.find(t=>t.id===editing),t={id:editing||String(Date.now()),subject:$("subject").value,name:$("taskName").value.trim(),deadline:$("deadline").value,mode:m,unit:m==="pages"?"ページ":$("unit").value,start:m==="pages"?start:null,end:m==="pages"?end:null,total,done:old?Math.min(old.done,total):0,completed:old?old.completed&&old.done>=total:false,completedAt:old?.completedAt||null};
+ if(!t.name)return;if(editing)tasks=tasks.map(x=>x.id===editing?t:x);else tasks.unshift(t);resetForm();save();
+});
+dailyQuote();render();
+if("serviceWorker" in navigator && location.protocol!=="file:"){navigator.serviceWorker.register("./sw.js").catch(()=>{})}
+</script>
+</body></html>
