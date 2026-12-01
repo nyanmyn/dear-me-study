@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<meta content="#ffffff" name="theme-color"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="Dear me ♡" name="apple-mobile-web-app-title"/>
+<link href="manifest.webmanifest" rel="manifest"/>
+<link href="icon-192.png" rel="apple-touch-icon"/>
+<title>Dear me ♡ v6.4</title>
+<style>
+:root{--pink:#b0527d;--rose:#d995b4;--pale:#faedf3;--paper:#fffafd;--ink:#352b32;--muted:#81747c;--line:#ead2dd;--gray:#f5f0f3;--green:#78977e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;padding:env(safe-area-inset-top) 12px calc(28px + env(safe-area-inset-bottom))}
+.app{max-width:680px;margin:0 auto;border:1px solid #e8c3d4;border-radius:28px;padding:14px;background:#fff;min-height:100vh}
+.eyebrow{text-align:center;color:#b96d91;letter-spacing:.15em;font-size:11px;margin:7px 0 13px}
+.hero{background:var(--pale);border-radius:25px;text-align:center;padding:23px 12px 20px;color:var(--pink);margin-bottom:14px}
+.hero h1{font-size:31px;letter-spacing:.02em;margin:0 0 6px;font-weight:800}.hero p{font-size:18px;font-weight:700;margin:0 0 9px}.decor{font-size:20px;letter-spacing:.18em}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.stat{border-radius:21px;background:#fff2f7;padding:15px 18px;color:var(--pink);min-height:98px}.stat.done{background:#f5f1f4;color:#655964}.num{font-size:37px;font-weight:750;line-height:1.2}.stat small{display:block;margin-top:9px;font-size:14px}
+.panel{background:var(--paper);border:1px solid #f0e0e8;border-radius:23px;padding:18px;margin-bottom:14px;box-shadow:0 3px 14px #9d5d7910}.panel h2{font-size:20px;color:var(--pink);margin:0 0 13px}.field{margin:12px 0}.field label{display:block;color:#645a61;font-weight:650;font-size:14px;margin-bottom:7px}
+input,select,textarea{font:inherit;width:100%;border:1.5px solid #e3d3dc;border-radius:16px;background:#fff;padding:12px 13px;color:#352b32;min-height:46px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--rose)}textarea{min-height:75px;resize:vertical}
+.mode{display:flex;gap:9px;flex-wrap:wrap}.mode label{display:flex;align-items:center;gap:6px;font-weight:500;color:#352b32}.mode input{width:auto;min-height:auto;accent-color:#ad4d79}
+.hint{font-size:12px;color:#827780;margin:6px 0 0}.btn{border:0;border-radius:999px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer}.primary{background:var(--pink);color:white;width:100%;margin-top:7px}.secondary{background:#f3e7ee;color:#8c5570}.danger{border:1px solid #dc7777;color:#d45e62;background:transparent}
+.task-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.task-heading h2{margin:0}.task-list{display:grid;gap:11px;margin-top:14px}
+.task{border:1.5px solid #e8c5d5;border-radius:20px;padding:15px;background:#fff;color:var(--ink)}.task-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.category{color:#bd668f;font-weight:750}.status{font-size:12px;border-radius:99px;padding:5px 10px;background:#fff0e6;color:#a45c39}.status.complete{background:#eaf3eb;color:#618568}.task h3{font-size:17px;margin:12px 0 7px}.meta{color:#81747c;font-size:13px;line-height:1.8}.progress-head{display:flex;justify-content:space-between;align-items:center;margin:14px 0 7px;font-weight:700}.percent{color:#d078a0;font-size:21px}.bar{height:11px;background:#f4e6ed;border-radius:99px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#d995b4,#b0527d);border-radius:99px;transition:width .2s}.task-foot{display:flex;justify-content:space-between;color:#8b7b85;font-size:12px;margin-top:8px}.task-actions{display:flex;gap:7px;margin-top:12px}.task-actions button{flex:1;padding:9px 8px;font-size:12px}
+.empty{text-align:center;color:#b8a8b1;padding:20px 8px;line-height:1.8}
+.quote-card{background:linear-gradient(145deg,#fff0f6,#fffafd);border:1px solid #efd5e1;border-radius:23px;text-align:center;padding:20px 14px;color:var(--pink);margin:14px 0}.quote-card h2{font-size:15px;letter-spacing:.08em;margin:0 0 12px}.quote-en{font-family:Georgia,serif;font-size:21px;line-height:1.45;font-style:italic;color:#a64d78;margin:0 0 9px}.quote-ja{font-size:14px;color:#6f5d67;margin:0}.quote-foot{font-size:11px;color:#bd829d;margin:11px 0 0}
+.encourage{background:var(--pale);border-radius:22px;text-align:center;padding:18px 12px;color:var(--pink);margin:15px 0 4px}.encourage h2{font-size:19px;margin:0 0 8px}.encourage strong{display:block;font-size:18px;color:#352b32}.encourage p{margin:9px 0 0;font-size:13px}
+footer{text-align:center;color:#b48ba0;font-size:11px;padding:15px 0 4px}
+.hidden{display:none!important}.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.record{border:1px solid #ecd5e0;border-radius:17px;padding:12px;background:white}.record h3{font-size:15px;color:#a94f79;margin:0 0 6px}.record p{font-size:12px;color:#7c7078;margin:4px 0;line-height:1.6}.record-actions{display:flex;gap:6px;margin-top:8px}.record-actions button{flex:1;padding:7px;font-size:11px}.section-note{font-size:12px;color:#887983;margin:-5px 0 12px;line-height:1.6}.nav{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;margin-bottom:2px}.nav a{white-space:nowrap;text-decoration:none;color:#a6537d;background:#fff1f6;border:1px solid #efd6e2;border-radius:99px;padding:8px 11px;font-size:12px;font-weight:650}
+.chartline{height:9px;background:#f4e6ed;border-radius:99px;overflow:hidden;margin:6px 0}.chartline span{display:block;height:100%;background:#bf6590}.task-groups{display:flex;gap:7px;overflow-x:auto;padding:12px 0 2px}.task-groups button{white-space:nowrap;border:1px solid #efd6e2;background:#fff1f6;color:#a6537d;border-radius:99px;padding:8px 13px;font:inherit;font-size:12px;font-weight:700}.task-groups button.active{background:#b0527d;color:#fff;border-color:#b0527d}.praise-note{margin-top:10px;padding:9px 11px;border-radius:13px;background:#fff0f6;color:#a64d78;font-size:13px;font-weight:700;text-align:center}
+@media(min-width:560px){.app{padding:22px}.hero{padding:28px}.hero h1{font-size:36px}}
+
+/* Mobile form sizing fixes (especially iOS Safari date controls) */
+.app,.panel,.field,.mini-grid,.mini-grid>.field{min-width:0;max-width:100%}
+.mini-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+input[type="date"]{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding:10px 8px;font-size:16px;line-height:1.3}
+input[type="date"]::-webkit-date-and-time-value{min-height:1.3em;text-align:left}
+input[type="date"]::-webkit-calendar-picker-indicator{margin:0 1px 0 4px;flex:0 0 auto}
+@media(max-width:380px){.app{padding:9px}.panel{padding:13px}.mini-grid{gap:7px}input[type="date"]{padding-left:6px;padding-right:5px;font-size:15px}}
+.app-page{display:none;padding-bottom:78px}.app-page.active{display:block}.bottom-nav{position:fixed;z-index:50;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,680px);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:rgba(255,255,255,.97);border:1px solid #ead2dd;border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -5px 22px #9d5d7912}.bottom-nav button{border:0;background:transparent;color:#9c8290;border-radius:13px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit}.bottom-nav button span{font-size:21px;line-height:1.2}.bottom-nav button small{font-size:9px;font-weight:800;letter-spacing:.04em}.bottom-nav button.active{background:#fff0f6;color:#a64d78}.chart-panel{margin-top:12px}.effort-chart-viewport{width:100%;overflow-x:auto;overflow-y:hidden;padding:0 0 18px}.effort-chart-viewport #effortGraph{height:145px!important;align-items:end!important}.effort-date-label{display:block;font-size:9px;white-space:nowrap;line-height:1.1;color:#786c74;transform:rotate(-48deg);transform-origin:top center;margin-top:3px}.chance-hero{background:linear-gradient(145deg,#fff0f6,#fffafd);border:1px solid #e8c5d5;border-radius:18px;padding:16px;text-align:center;margin:12px 0}.chance-kicker{font-size:12px;font-weight:800;letter-spacing:.06em;color:#a6537d}.chance-big{font-size:21px;font-weight:850;color:#a64d78;line-height:1.4;margin:8px 0}.chance-explain{font-size:13px;color:#625660;line-height:1.7}.chance-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.chance-metrics>div{background:#fff;border:1px solid #efd6e2;border-radius:13px;padding:10px}.chance-metrics small{display:block;color:#81747c;font-size:11px}.chance-metrics strong{display:block;color:#a64d78;font-size:19px;margin-top:3px}.chart-panel h3{font-size:16px;color:#a94f79;margin:0 0 8px}.chart-scroll{overflow-x:auto}.line-chart{width:100%;min-width:280px;height:auto;display:block}.chart-legend{font-size:12px;color:#81747c;margin-top:6px}.comparison-card{background:#fff;border:1px solid #ecd5e0;border-radius:16px;padding:12px;margin-bottom:8px}.comparison-card strong{color:#a94f79}.chance-status{font-size:17px;font-weight:800;color:#a94f79;margin:7px 0}.chance-disclaimer{font-size:11px;line-height:1.6;color:#81747c;margin-top:9px}.unit-stepper{display:flex;gap:8px;align-items:center;margin:12px 0 0}.unit-stepper button{flex:1;min-height:44px;border:1px solid #e8c5d5;border-radius:14px;background:#fff0f6;color:#a64d78;font:inherit;font-weight:800}.unit-stepper button:disabled{opacity:.4}.unit-stepper .step-main{background:#b0527d;color:#fff;border-color:#b0527d}.goal-complete{background:#f7e8ef;border:1px solid #e8c5d5;border-radius:16px;padding:14px;text-align:center;color:#a64d78;font-weight:800;margin-top:10px}.exam-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.exam-card-grid>div{min-width:0;background:#fff;border:1px solid #efd6e2;border-radius:13px;padding:10px}.exam-card-grid small{display:block;color:#81747c;font-size:11px}.exam-card-grid strong{display:block;color:#a64d78;overflow-wrap:anywhere;margin-top:3px}
+</style>
+
+<style id="dearme-layout-refresh">
+:root{--pink:#a94f78;--rose:#d995b4;--pale:#fff1f6;--paper:#fffafd;--ink:#352b32;--muted:#827680;--line:#eedbe4}
+body{background:#fff7fa;padding-left:10px;padding-right:10px}
+.app{max-width:720px;padding:clamp(12px,3vw,22px);border-color:#f0d8e3;border-radius:26px;box-shadow:0 8px 32px #9d5d7908}
+.hero{padding:18px 12px 16px;margin-bottom:16px;border:1px solid #f2dce6}
+.hero h1{font-size:clamp(25px,6vw,32px)}
+.hero p{font-size:13px;letter-spacing:.12em;margin:5px 0 8px}
+.decor{font-size:16px}
+.page-heading{padding:8px 3px 13px;margin:0 0 5px}
+.page-heading .page-kicker{font-size:10px;letter-spacing:.16em;font-weight:800;color:#bd829d;margin-bottom:5px}
+.page-heading h2{font-size:24px;line-height:1.25;margin:0;color:#493540;letter-spacing:.01em}
+.page-heading p{font-size:12px;line-height:1.65;color:#8b7d85;margin:6px 0 0}
+.panel{padding:16px;border-radius:20px;margin-bottom:12px;box-shadow:0 2px 10px #9d5d7908}
+.panel h2{font-size:17px;line-height:1.35;margin:0;color:#9f4e75}
+.section-note{font-size:12px;line-height:1.65;color:#887b83;margin:7px 0 12px}
+.panel-heading-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;min-width:0}
+.panel-heading-row h2{min-width:0;flex:1}
+.add-toggle{flex:0 0 auto;border:1px solid #e8c5d5;background:#fff1f6;color:#98496f;border-radius:999px;padding:8px 12px;min-height:38px;font:inherit;font-size:12px;font-weight:800;white-space:nowrap}
+.add-toggle:active{transform:scale(.98)}
+.fold-content.is-folded{display:none!important}
+.stats{gap:9px;margin-bottom:12px}
+.stat{min-height:82px;padding:12px 15px;border-radius:18px}
+.num{font-size:31px}
+.stat small{font-size:12px;margin-top:6px}
+.quote-card,.encourage{border-radius:19px;margin:12px 0;padding:16px 13px}
+.quote-en{font-size:19px}
+.task-heading{align-items:center;margin:3px 0 4px}
+.task-heading h2{font-size:17px!important;line-height:1.35}
+.task-groups{padding:10px 0 5px;gap:6px}
+.task-groups button{padding:8px 12px;border-radius:999px;background:#fff;border:1px solid #ecd5e0;color:#8d6e7e;font:inherit;font-size:12px;font-weight:700}
+.task-groups button.active{background:#a94f78;color:#fff;border-color:#a94f78}
+.task-list{gap:9px;margin-top:10px}
+.task{border:1px solid #edd5e0;border-radius:17px;padding:14px;box-shadow:0 2px 8px #9d5d7906}
+.task h3{font-size:15px;margin:9px 0 6px;line-height:1.45}
+.meta{font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.task-actions{gap:6px;flex-wrap:wrap}
+.task-actions button{min-height:38px;border-radius:12px;padding:8px 10px;font-size:11px}
+.unit-stepper button{min-height:42px;border-radius:12px;font-size:12px}
+.record{border-radius:15px;padding:13px}
+.record h3{font-size:14px;line-height:1.4}
+.record p{line-height:1.65}
+input,select,textarea{border-radius:12px;min-height:44px;font-size:16px}
+.field{margin:10px 0}
+.field label{font-size:12px;margin-bottom:6px}
+.btn{min-height:42px;border-radius:13px;font-size:13px}
+.primary{border-radius:13px}
+.bottom-nav{width:min(100%,720px);padding-top:7px;border-radius:17px 17px 0 0;box-shadow:0 -5px 18px #9d5d7910}
+.bottom-nav button{min-height:44px}
+.bottom-nav button small{font-size:9px}
+#page-study #tasksSection{padding:14px 14px 16px!important;border:1px solid #f0e0e8;border-radius:20px;background:#fffafd;margin-bottom:12px}
+#page-study #booksPanel{margin-top:0!important}
+#page-study #effortGraphPanel{margin-top:0}
+#page-record .chart-panel{padding:13px;margin-top:12px}
+#page-record #recordsList{margin-top:12px}
+#backupPanel{background:#fff;border-style:dashed}
+#backupPanel .task-actions{margin-top:10px}
+@media(max-width:390px){.app{padding:10px;border-radius:20px}.panel{padding:13px}.page-heading h2{font-size:22px}.add-toggle{padding:7px 9px;font-size:11px}.task-actions button{font-size:10px;padding:8px}.stats{gap:7px}}
+</style>
+
+</head>
+<body>
+<main class="app"><div class="eyebrow">♡ STUDY PLANNER ♡</div>
+<header class="hero"><h1>❤︎ Dear me ❤︎</h1><p>STUDY ROOM</p><div class="decor">🎀　♡　🤍　♡　🎀</div></header>
+
+
+
+
+
+
+
+
+
+
+<footer>made with love ♡ Dear me</footer>
+<section class="app-page active" id="page-home"><section class="stats"><div class="stat"><div class="num" id="activeCount">0</div><small>進行中 ♡</small></div><div class="stat done"><div class="num" id="doneCount">0</div><small>完了 🤍</small></div></section><section class="quote-card"><h2>♡ DAILY INSPIRATION ♡</h2><p class="quote-en" id="quoteEnglish">Even miracles take a little time.</p><p class="quote-ja" id="quoteJapanese">奇跡を起こすのにも、少し時間がかかるのよ。</p><p class="quote-foot">A little reminder for you ♡</p></section><section class="encourage"><h2>🎀 YOU CAN DO IT 🎀</h2><strong>休むことも、がんばることのひとつ。</strong><p>自分にやさしく、マイペースに 🎀</p></section><section class="panel" id="dailyGoalPanel"><h2>♡ TODAY'S GOAL</h2><p class="section-note">今日の小さな目標を決めよう。勉強時間ではなく、ページ数・問題数などの量で管理するよ。</p><form id="dailyGoalForm"><div class="mini-grid"><div class="field"><label for="dailyGoalAmount">今日の目標量</label><input id="dailyGoalAmount" max="9999" min="1" placeholder="例：10" required="" type="number"/></div><div class="field"><label for="dailyGoalUnit">単位</label><select id="dailyGoalUnit"><option>ページ</option><option>問</option><option>枚</option><option>単語</option><option>題</option><option>単元</option></select></div></div><button class="btn primary" type="submit">今日の目標を保存 ♡</button></form><div class="praise-note" id="dailyGoalSummary">今日の目標を設定してね ♡</div></section></section><section class="app-page" id="page-study"><section class="panel" id="backupPanel"><h2>♡ DATA BACKUP</h2><p class="section-note">勉強記録をファイルに保存したり、バックアップから戻したりできるよ。別端末への自動同期は、クラウド同期の実装後に対応するよ。</p><div class="task-actions"><button class="btn secondary" type="button" id="exportBackupBtn">バックアップを書き出す</button><button class="btn secondary" type="button" id="importBackupBtn">バックアップを復元</button></div><input id="backupFileInput" type="file" accept="application/json,.json" class="hidden"><p id="backupStatus" class="hint" role="status">端末内の保存に加えて、定期的にバックアップを作ってね。</p></section><section class="panel" id="formPanel">
+<h2>🎀 NEW TASK</h2><form id="taskForm">
+<div class="field"><label for="subject">教科</label><select id="subject"><option>国語</option><option>数学</option><option>英語</option><option>社会</option><option>理科</option><option>その他</option></select></div>
+<div class="field"><label for="taskName">提出物の名前</label><input id="taskName" maxlength="70" placeholder="例：国語ワーク（空欄でもOK）"/></div>
+<div class="field"><label for="deadline">提出期限（任意）</label><input id="deadline" type="date"/></div>
+<div class="field"><label>登録方法を選んでね ♡</label><div class="mode"><label><input checked="" name="mode" type="radio" value="sheets"/> 枚数で登録</label><label><input name="mode" type="radio" value="pages"/> ページ範囲で登録</label></div></div>
+<div id="sheetFields"><div class="field"><label for="unit">数える単位</label><select id="unit"><option value="枚">枚</option><option value="問">問</option><option value="題">題</option><option value="単語">単語</option><option value="単元">単元</option><option value="回">回</option><option value="個">個</option></select></div><div class="field"><label for="total">全部で何単位？</label><input id="total" max="9999" min="1" placeholder="例：10" type="number"/></div></div>
+<div class="hidden" id="pageFields"><div class="field"><label>ページ範囲</label><div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center"><input id="pageStart" min="1" placeholder="開始" type="number"/><span>〜</span><input id="pageEnd" min="1" placeholder="終了" type="number"/></div><p class="hint">例：12〜25ページなら、12 と 25 を入力！</p></div></div>
+<button class="btn primary" id="submitBtn" type="submit">＋ 追加する ♡</button><button class="btn secondary hidden" id="cancelEdit" style="width:100%;margin-top:8px" type="button">編集をキャンセル</button>
+</form></section><section class="panel"><h2>♡ MY EFFORT GRAPH ♡</h2><p class="section-note">勉強した「量」を記録して、毎日のがんばりを見える化 🎀</p><div id="effortGraph" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;align-items:end;height:145px"></div><div style="display:flex;justify-content:space-between;color:#8b7b85;font-size:11px;margin-top:8px"><span>過去7日間</span><strong id="weeklyTotal" style="color:#b0527d">合計 0</strong></div><p class="hint">進捗を増やすと、その日に進めた枚数・ページ数・問題数などが記録されるよ。</p></section><section id="tasksSection" style="padding:4px 2px 0"><div class="task-heading"><h2 style="color:#b0527d;font-size:20px;margin:0">୨୧ MY TASK LIST ୨୧</h2><span style="color:#c17b9b;font-size:11px">ONE STEP AT A TIME</span></div><div aria-label="提出物の教科別表示" class="task-groups" id="taskGroups"></div><div class="task-list" id="tasks"></div></section><section class="panel" id="booksPanel" style="margin-top:16px"><h2>♡ MY BOOKS</h2><p class="section-note">参考書ごとに進捗と、目標日までに必要なペースを管理するよ。</p>
+<form id="bookForm"><div class="field"><label>参考書・教材名</label><input id="bookName" maxlength="70" placeholder="例：英文法問題集" required=""/></div><div class="mini-grid"><div class="field"><label>教科</label><select id="bookSubject"><option>国語</option><option>数学</option><option>英語</option><option>社会</option><option>理科</option><option>その他</option></select></div><div class="field"><label>単位</label><select id="bookUnit"><option>ページ</option><option>問</option><option>単語</option><option>題</option><option>単元</option></select></div></div><div class="mini-grid"><div class="field"><label>全体の量</label><input id="bookTotal" min="1" placeholder="300" required="" type="number"/></div><div class="field"><label>目標終了日</label><input id="bookDue" required="" type="date"/></div></div><button class="btn primary" type="submit">参考書を追加 ♡</button></form><div class="task-list" id="booksList"></div>
+</section></section><section class="app-page" id="page-record"><section class="panel" id="recordsPanel"><h2>♡ TEST RECORD</h2><p class="section-note">定期テストや模試の結果を残して、前回からの変化を見よう。</p>
+<form id="recordForm"><div class="field"><label>テスト名</label><input id="recordName" placeholder="例：2学期期末テスト" required=""/></div><div class="mini-grid"><div class="field"><label for="recordType">記録の種類</label><select id="recordType"><option value="定期テスト">定期テスト</option><option value="模試">模試</option><option value="その他">その他</option></select></div><div class="field"><label for="recordTarget">目標点（任意）</label><input id="recordTarget" max="1000" min="0" placeholder="例：80" type="number"/></div></div><div class="mini-grid"><div class="field"><label>実施日</label><input id="recordDate" required="" type="date"/></div><div class="field"><label>教科</label><select id="recordSubject"><option>国語</option><option>数学</option><option>英語</option><option>社会</option><option>理科</option><option>その他</option></select></div></div><div class="mini-grid"><div class="field"><label>得点</label><input id="recordScore" max="1000" min="0" placeholder="78" required="" type="number"/></div><div class="field"><label>満点</label><input id="recordMax" max="1000" min="1" required="" type="number" value="100"/></div></div><div class="mini-grid"><div class="field"><label>偏差値（任意）</label><input id="recordDeviation" max="100" min="0" placeholder="52.5" step=".1" type="number"/></div><div class="field"><label>順位（任意）</label><input id="recordRank" min="1" placeholder="35" type="number"/></div></div><button class="btn primary" type="submit">記録する ♡</button></form><div class="panel chart-panel"><h3>♡ 科目別の点数推移</h3><p class="section-note">得点率（％）で表示。記録が増えると折れ線で変化が見えるよ。</p><div id="scoreCharts"></div></div><div class="panel chart-panel"><h3>♡ 模試の偏差値推移</h3><div id="deviationChart"></div></div><div class="task-list" id="recordComparisons"></div><div class="task-list" id="recordsList"></div></section></section><section class="app-page" id="page-exam"><section class="panel" id="examPanel"><h2>♡ EXAM PLAN</h2><p class="section-note">志望校と受験日を登録すると、残り日数と目標ペースを確認できるよ。</p>
+<form id="examForm"><div class="field"><label>志望大学・学部</label><input id="examName" maxlength="90" placeholder="例：〇〇大学 △△学部" required=""/></div><div class="field"><label>入試日</label><input id="examDate" required="" type="date"/></div><button class="btn primary" type="submit">志望校を登録 ♡</button></form><p class="hint">志望校名と入試日を登録すると、試験までの日数をカウントするよ。</p><div class="task-list" id="examList"></div></section></section><section class="app-page" id="page-analysis"><section class="panel" id="analysisPanel"><h2>♡ MY ANALYSIS</h2><p class="section-note">記録したデータから、学習の積み重ねを確認できるよ。</p><div id="analysisContent"></div></section></section><nav aria-label="メインページ" class="bottom-nav"><button class="active" data-page="home"><span>⌂</span><small>HOME</small></button><button data-page="study"><span>♡</span><small>STUDY</small></button><button data-page="record"><span>▥</span><small>RECORD</small></button><button data-page="exam"><span>✧</span><small>EXAM</small></button><button data-page="analysis"><span>◷</span><small>ANALYSIS</small></button></nav></main>
+<script>
+const $=id=>document.getElementById(id);
+const quotes=[
+["Even miracles take a little time.","奇跡を起こすのにも、少し時間がかかるのよ。"],
+["Small steps still move you forward.","小さな一歩だって、ちゃんと前進。"],
+["Your future is made of what you do today.","未来は、今日の積み重ねでできていく。"],
+["You are allowed to grow at your own pace.","自分のペースで成長していいんだよ。"],
+["Dreams bloom with patience and courage.","夢は、忍耐と勇気で花開く。"],
+["A little progress each day adds up.","毎日の小さな進歩が、大きな力になる。"],
+["Believe in the person you are becoming.","これからの自分を信じて。"],
+["You do not have to be perfect to begin.","始めるのに、完璧である必要はない。"],
+["Let your effort become your confidence.","努力を、自信に変えていこう。"],
+["One page, one problem, one step at a time.","1ページ、1問、ひとつずつ。"],
+["The best time to grow is now.","成長するのに、今よりいい時はない。"],
+["Be proud of how far you have come.","ここまで歩いてきた自分を誇ってね。"]
+];
+function showRandomQuote(){let last=Number(sessionStorage.getItem("dearMeLastQuote")??-1),i=Math.floor(Math.random()*quotes.length);if(quotes.length>1&&i===last)i=(i+1+Math.floor(Math.random()*(quotes.length-1)))%quotes.length;sessionStorage.setItem("dearMeLastQuote",String(i));$("quoteEnglish").textContent=quotes[i][0];$("quoteJapanese").textContent=quotes[i][1]}
+let activeTaskGroup="全部";const taskGroups=["全部","国語","数学","英語","社会","理科","その他"];const praiseMessages=["1ページ進んだね！その一歩がえらい ♡","着実に進んでるよ。よくできました！","今日の自分に花まる！","小さな積み重ね、ちゃんと力になってるよ ♡","進められたことがすばらしい！","その調子！自分を褒めてあげてね ♡"];function normalizeSubject(v){const x=String(v||"その他");if(taskGroups.includes(x))return x;if(x==="公共")return "社会";if(x==="情報"||x==="総合")return "その他";return "その他"}let tasks=JSON.parse(localStorage.getItem("dearMeTasks")||"[]"),effortLogs=JSON.parse(localStorage.getItem("dearMeEffort")||"[]"),books=JSON.parse(localStorage.getItem("dearMeBooks")||"[]"),exams=JSON.parse(localStorage.getItem("dearMeExams")||"[]"),records=JSON.parse(localStorage.getItem("dearMeRecords")||"[]"),editing=null;
+let dailyGoal=JSON.parse(localStorage.getItem("dearMeDailyGoal")||"null");
+function todayKey(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")}
+function addEffort(amount,unit){if(amount<=0)return;effortLogs.push({date:todayKey(),amount,unit});localStorage.setItem("dearMeEffort",JSON.stringify(effortLogs))}
+function removeEffort(amount,unit){let left=amount;for(let i=effortLogs.length-1;i>=0&&left>0;i--){let x=effortLogs[i];if(x.date!==todayKey()||x.unit!==unit)continue;let take=Math.min(left,Number(x.amount)||0);x.amount-=take;left-=take;if(x.amount<=0)effortLogs.splice(i,1)}localStorage.setItem("dearMeEffort",JSON.stringify(effortLogs))}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderGraph(){const box=$("effortGraph"),days=[];for(let i=6;i>=0;i--){let d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);days.push({key:[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-"),label:["日","月","火","水","木","金","土"][d.getDay()]})}let sums=days.map(day=>effortLogs.filter(x=>x.date===day.key).reduce((a,x)=>a+x.amount,0)),max=Math.max(1,...sums),total=sums.reduce((a,b)=>a+b,0);box.innerHTML=days.map((d,i)=>`<div style="height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;min-width:0"><span style="font-size:10px;color:#8b7b85">${sums[i]||""}</span><div style="width:100%;height:${Math.max(4,sums[i]/max*95)}px;background:${sums[i]?"linear-gradient(180deg,#d995b4,#b0527d)":"#f0e6ec"};border-radius:9px 9px 4px 4px"></div><span style="font-size:11px;color:#786c74">${d.label}</span></div>`).join("");$("weeklyTotal").textContent="合計 "+total+" 単位"}
+function saveTasks(){localStorage.setItem("dearMeTasks",JSON.stringify(tasks));render()}
+function mode(){return document.querySelector('input[name="mode"]:checked').value}
+document.querySelectorAll('input[name="mode"]').forEach(r=>r.addEventListener("change",()=>{let p=mode()==="pages";$("sheetFields").classList.toggle("hidden",p);$("pageFields").classList.toggle("hidden",!p)}));
+function taskDeadlineSummary(t){if(!t.deadline)return '期限：未設定';let d=daysLeft(t.deadline),left=Math.max(0,Number(t.total)-Number(t.done)),unit=t.mode==='pages'?'ページ':(t.unit||'枚');if(d<0)return `期限：${formatDateJP(t.deadline)}（${Math.abs(d)}日超過） · 残り${left}${unit}`;let days=d+1,pace=left===0?0:Math.ceil(left/days);return `期限：${formatDateJP(t.deadline)}（${d===0?'今日まで':'あと'+d+'日'}）<br>期限までの必要ペース：1日${pace}${unit}（残り${left}${unit} ÷ ${days}日）`;}
+function renderTasks(){renderGraph();let active=tasks.filter(t=>!t.completed),done=tasks.filter(t=>t.completed);$("activeCount").textContent=active.length;$("doneCount").textContent=done.length;$("taskGroups").innerHTML=taskGroups.map(g=>`<button type="button" class="${activeTaskGroup===g?"active":""}" onclick="filterTasks('${g}')">${g}</button>`).join("");let visibleTasks=activeTaskGroup==="全部"?tasks:tasks.filter(t=>normalizeSubject(t.subject)===activeTaskGroup);$("tasks").innerHTML=visibleTasks.length?visibleTasks.map(t=>{let pct=t.total?Math.round(t.done/t.total*100):0;return `<article class="task"><div class="task-top"><span class="category">${esc(normalizeSubject(t.subject))} ♡</span><span class="status ${t.completed?'complete':''}">${t.completed?'完了 🤍':'進行中 ♡'}</span></div><h3>${esc(t.name||"名前なしの提出物")}</h3><div class="meta">${taskDeadlineSummary(t)}<br>${t.mode==='pages'?`ページ：${t.start}〜${t.end}（全${t.total}ページ）`:`全${t.total}${esc(t.unit||"枚")}`}</div><div class="progress-head"><span>進捗バー 🎀</span><span class="percent">${pct}%</span></div><div class="bar"><div class="fill" style="width:${pct}%"></div></div><div class="task-foot"><span>${t.done}/${t.total}${t.mode==='pages'?'ページ':(t.unit||'枚')} 完了</span><span>${Math.max(0,t.total-t.done)} 残り ♡</span></div>${!t.completed?`<div class="field" style="margin:12px 0 0"><label>進んだ数を1つずつ記録</label><div class="unit-stepper"><button type="button" onclick="stepProgress('${t.id}',-1)" ${t.done<=0?'disabled':''}>− 1${t.mode==='pages'?'ページ':(t.unit||'枚')}</button><button type="button" class="step-main" onclick="stepProgress('${t.id}',1)">＋ 1${t.mode==='pages'?'ページ':(t.unit||'枚')}終わった！</button></div><p class="hint">今：${t.done}/${t.total}　${t.mode==='pages'?'ページ':(t.unit||'枚')}</p></div>`:`<div style="color:#729579;font-size:13px;margin-top:10px">よくがんばったね！記録したよ ♡</div>`}${t.praise?`<div class="praise-note">${esc(t.praise)}</div>`:""}<div class="task-actions"><button class="btn secondary" onclick="editTask('${t.id}')">✎ 編集</button><button class="btn ${t.completed?'secondary':'primary'}" onclick="toggleDone('${t.id}')">${t.completed?'未完了に戻す':'完了にする ♡'}</button><button class="btn danger" onclick="deleteTask('${t.id}')">削除</button></div></article>`}).join(""):'<div class="empty">このグループの提出物はまだないよ ♡<br>最初のひとつを登録してみよう 🎀</div>'}
+window.filterTasks=g=>{activeTaskGroup=g;renderTasks()};function render(){renderTasks();renderBooks();renderExams();renderRecords();renderAnalysis();renderDailyGoal()}
+window.updateProgress=(id,v)=>{let t=tasks.find(x=>x.id===id);if(!t)return;let next=Math.max(0,Math.min(t.total,Number(v)||0)),delta=next-t.done;if(delta>0){addEffort(delta,t.mode==='pages'?'ページ':(t.unit||'枚'));t.praise=praiseMessages[Math.floor(Math.random()*praiseMessages.length)]}else if(delta<0){removeEffort(-delta,t.mode==='pages'?'ページ':(t.unit||'枚'));t.praise=''}t.done=next;t.completed=t.done===t.total;t.completedAt=t.completed?new Date().toISOString():null;saveTasks();renderAnalysis()};
+window.stepProgress=(id,delta)=>{let t=tasks.find(x=>x.id===id);if(!t)return;let next=Math.max(0,Math.min(t.total,t.done+delta));if(next===t.done)return;updateProgress(id,next);renderDailyGoal()};
+window.toggleDone=id=>{let t=tasks.find(x=>x.id===id);if(!t)return;t.completed=!t.completed;if(t.completed){let rem=t.total-t.done;if(rem>0)addEffort(rem,t.mode==='pages'?'ページ':(t.unit||'枚'));t.done=t.total;t.completedAt=new Date().toISOString()}else{t.done=Math.min(t.done,t.total-1);t.completedAt=null}saveTasks();renderDailyGoal()};
+window.deleteTask=id=>{if(confirm("この提出物を削除する？")){tasks=tasks.filter(x=>x.id!==id);if(editing===id)resetForm();saveTasks()}};
+window.editTask=id=>{let t=tasks.find(x=>x.id===id);if(!t)return;editing=id;$("subject").value=t.subject;$("taskName").value=t.name;$("deadline").value=t.deadline||"";document.querySelector(`input[name="mode"][value="${t.mode}"]`).checked=true;document.querySelectorAll('input[name="mode"]').forEach(r=>r.dispatchEvent(new Event("change")));if(t.mode==="pages"){$("pageStart").value=t.start;$("pageEnd").value=t.end}else $("total").value=t.total;$("submitBtn").textContent="変更を保存 ♡";$("cancelEdit").classList.remove("hidden");$("formPanel").scrollIntoView({behavior:"smooth",block:"start"})};
+function resetForm(){$("taskForm").reset();editing=null;$("submitBtn").textContent="＋ 追加する ♡";$("cancelEdit").classList.add("hidden");document.querySelector('input[name="mode"][value="sheets"]').dispatchEvent(new Event("change"))}
+$("cancelEdit").onclick=resetForm;
+$("taskForm").addEventListener("submit",e=>{e.preventDefault();let m=mode(),start=Number($("pageStart").value),end=Number($("pageEnd").value),total=m==="pages"?end-start+1:Number($("total").value);if(!Number.isInteger(total)||total<1||total>9999){alert(m==="pages"?"ページ範囲を正しく入力してね ♡":"枚数を1以上で入力してね ♡");return}if(m==="pages"&&(!Number.isInteger(start)||!Number.isInteger(end)||start<1||end<start)){alert("開始・終了ページを確認してね ♡");return}let old=tasks.find(t=>t.id===editing),t={id:editing||String(Date.now()),subject:normalizeSubject($("subject").value),name:$("taskName").value.trim(),deadline:$("deadline").value,mode:m,unit:m==="pages"?"ページ":$("unit").value,start:m==="pages"?start:null,end:m==="pages"?end:null,total,done:old?Math.min(old.done,total):0,completed:old?old.completed&&old.done>=total:false,completedAt:old?.completedAt||null};if(editing)tasks=tasks.map(x=>x.id===editing?t:x);else tasks.unshift(t);resetForm();saveTasks()});
+
+$("bookForm").addEventListener("submit",e=>{e.preventDefault();let total=Number($("bookTotal").value);if(!Number.isInteger(total)||total<1)return alert("全体の量を1以上で入力してね");books.unshift({id:String(Date.now()),name:$("bookName").value.trim(),subject:normalizeSubject($("bookSubject").value),unit:$("bookUnit").value,total,done:0,due:$("bookDue").value});localStorage.setItem("dearMeBooks",JSON.stringify(books));e.target.reset();renderBooks();renderAnalysis()});
+window.updateBook=(id,v)=>{let b=books.find(x=>x.id===id);if(!b)return;b.done=Math.max(0,Math.min(b.total,Number(v)||0));localStorage.setItem("dearMeBooks",JSON.stringify(books));renderBooks();renderAnalysis()};
+window.deleteBook=id=>{if(confirm("この参考書を削除する？")){books=books.filter(x=>x.id!==id);localStorage.setItem("dearMeBooks",JSON.stringify(books));renderBooks();renderAnalysis()}};
+function daysLeft(date){if(!date)return NaN;let [y,m,d]=String(date).split("-").map(Number);let a=new Date();a.setHours(0,0,0,0);let b=new Date(y,m-1,d);return Math.round((b-a)/86400000)}
+function formatDateJP(date){if(!date)return "未設定";let [y,m,d]=String(date).split("-").map(Number);if(!y||!m||!d)return esc(date);return `${y}年${m}月${d}日`}
+function renderBooks(){$("booksList").innerHTML=books.length?books.map(b=>{let left=Math.max(0,b.total-b.done),days=daysLeft(b.due),pace=days>0?Math.ceil(left/days):left,pct=Math.round(b.done/b.total*100);return `<article class="task"><div class="task-top"><span class="category">${esc(normalizeSubject(b.subject))} · ${esc(b.unit)}</span><span class="status">${pct}%</span></div><h3>${esc(b.name)}</h3><div class="meta">進捗：${b.done}/${b.total}${esc(b.unit)}<br>目標日：${formatDateJP(b.due)}（${!Number.isFinite(days)?'未設定':days<0?'期限経過':days===0?'今日まで':'あと'+days+'日'}）<br>必要ペース：${days>0?pace+' '+esc(b.unit)+'/日':'目標日を過ぎているよ'}</div><div class="bar"><div class="fill" style="width:${pct}%"></div></div><div class="field"><label>現在の進捗（${esc(b.unit)}）</label><input type="number" min="0" max="${b.total}" value="${b.done}" onchange="updateBook('${b.id}',this.value)"></div><button class="btn danger" onclick="deleteBook('${b.id}')">参考書を削除</button></article>`}).join(""):'<div class="empty">まだ参考書は登録されていないよ ♡</div>'}
+// Exam registration is handled by the validated editor listener near the end of this script.
+window.deleteExam=id=>{if(confirm("この志望校を削除する？")){exams=exams.filter(x=>x.id!==id);localStorage.setItem("dearMeExams",JSON.stringify(exams));renderExams();renderAnalysis()}};
+function renderExams(){$("examList").innerHTML=exams.length?exams.map(x=>{let d=daysLeft(x.date);return `<article class="task"><div class="category">♡ TARGET SCHOOL</div><h3>${esc(x.name)}</h3><div class="meta">入試日：${esc(x.date)}<br>受験方式：${esc(x.method||'未設定')}<br>目標偏差値：${x.targetDeviation?esc(x.targetDeviation):'未設定'}<br><strong style="color:#b0527d">${d<0?'入試日を過ぎています':d===0?'本番当日！':'本番まであと'+d+'日'}</strong><br>${esc(x.memo)}</div><button class="btn danger" onclick="deleteExam('${x.id}')">削除</button></article>`}).join(""):'<div class="empty">志望校が決まったら登録してね ♡</div>'}
+$("recordForm").addEventListener("submit",e=>{e.preventDefault();let score=Number($("recordScore").value),max=Number($("recordMax").value);if(max<1||score<0||score>max)return alert("得点と満点を確認してね");records.unshift({id:String(Date.now()),name:$("recordName").value.trim(),date:$("recordDate").value,subject:normalizeSubject($("recordSubject").value),score,max,deviation:$("recordDeviation").value,rank:$("recordRank").value,type:$("recordType").value,target:$("recordTarget").value});localStorage.setItem("dearMeRecords",JSON.stringify(records));e.target.reset();$("recordMax").value=100;renderRecords();renderAnalysis()});
+window.deleteRecord=id=>{if(confirm("この記録を削除する？")){records=records.filter(x=>x.id!==id);localStorage.setItem("dearMeRecords",JSON.stringify(records));renderRecords();renderAnalysis()}};
+function svgLineChart(items,valueFn,labelFn,maxValue=100){
+ if(!items.length)return '<div class="empty">グラフに表示できる記録がまだないよ ♡</div>';
+ const w=Math.max(300,items.length*76),h=170,p=24,innerW=w-p*2,innerH=105;
+ const pts=items.map((it,i)=>{const x=p+(items.length===1?innerW/2:i*innerW/(items.length-1));const v=Math.max(0,Math.min(maxValue,Number(valueFn(it))||0));const y=p+innerH-(v/maxValue)*innerH;return {x,y,v,it}});
+ const poly=pts.map(q=>q.x+','+q.y).join(' ');
+ const grid=[0,25,50,75,100].map(v=>{let y=p+innerH-(v/100)*innerH;return `<line x1="${p}" y1="${y}" x2="${w-p}" y2="${y}" stroke="#f0e0e8"/><text x="${p-5}" y="${y+4}" text-anchor="end" font-size="9" fill="#9b8993">${Math.round(v*maxValue/100)}</text>`}).join('');
+ const marks=pts.map(q=>`<circle cx="${q.x}" cy="${q.y}" r="4" fill="#b0527d"/><text x="${q.x}" y="${q.y-9}" text-anchor="middle" font-size="10" fill="#a64d78">${Math.round(q.v*10)/10}</text><text x="${q.x}" y="${p+innerH+18}" text-anchor="middle" font-size="9" fill="#81747c">${esc(String(labelFn(q.it)).slice(5))}</text>`).join('');
+ return `<div class="chart-scroll"><svg class="line-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="推移グラフ">${grid}<polyline points="${poly}" fill="none" stroke="#b0527d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${marks}</svg></div>`;
+}
+function renderRecordCharts(){
+ const subjects=['国語','数学','英語','社会','理科','その他'];
+ $('scoreCharts').innerHTML=subjects.map(s=>{let arr=records.filter(r=>normalizeSubject(r.subject)===s).slice().sort((a,b)=>a.date.localeCompare(b.date));return arr.length?`<div class="comparison-card"><strong>${s}</strong>${svgLineChart(arr,r=>r.score/r.max*100,r=>r.date,100)}<div class="chart-legend">得点率（％）</div></div>`:''}).join('')||'<div class="empty">点数を記録すると教科別グラフが表示されるよ ♡</div>';
+ const mocks=records.filter(r=>(r.type==='模試'||String(r.name).includes('模試'))&&r.deviation!==''&&r.deviation!=null).slice().sort((a,b)=>a.date.localeCompare(b.date));
+ $('deviationChart').innerHTML=mocks.length?svgLineChart(mocks,r=>Number(r.deviation),r=>r.date,80):'<div class="empty">偏差値つきの模試記録が増えると表示されるよ ♡</div>';
+ const comparisons=[];subjects.forEach(s=>{let arr=records.filter(r=>normalizeSubject(r.subject)===s).slice().sort((a,b)=>a.date.localeCompare(b.date));if(arr.length>=2){let a=arr[arr.length-2],b=arr[arr.length-1],diff=b.score/b.max*100-a.score/a.max*100;comparisons.push(`<div class="comparison-card"><strong>${s}</strong><p>前回比：<strong>${diff>0?'+':''}${diff.toFixed(1)}ポイント</strong></p>${b.target!==''&&b.target!=null?`<p>目標点との差：<strong>${b.score-Number(b.target)>0?'+':''}${(b.score-Number(b.target)).toFixed(1)}点</strong></p>`:'<p>最新記録の目標点は未設定</p>'}</div>`)}});
+ $('recordComparisons').innerHTML=comparisons.length?'<h3 style="color:#a94f79">♡ 前回との差・目標との差</h3>'+comparisons.join(''):'<p class="hint">同じ教科の記録が2回以上になると、前回との差を表示するよ。目標点も入力できるよ。</p>';
+}
+function renderRecords(){$("recordsList").innerHTML=records.length?records.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(r=>`<article class="record"><h3>${esc(r.name)} · ${esc(normalizeSubject(r.subject))}</h3><p>${esc(r.date)}　${esc(r.type||'テスト')}　得点：<strong>${r.score}/${r.max}</strong>（${Math.round(r.score/r.max*100)}%）</p><p>${r.deviation?'偏差値：'+esc(r.deviation):'偏差値：未登録'}　${r.rank?'順位：'+esc(r.rank):''}</p>${r.target!==''&&r.target!=null?`<p>目標点との差：${Number(r.score)-Number(r.target)>0?'+':''}${Number(r.score)-Number(r.target)}点</p>`:''}<div class="record-actions"><button class="btn danger" onclick="deleteRecord('${r.id}')">削除</button></div></article>`).join(''):'<div class="empty">テスト結果を記録していこう ♡</div>';renderRecordCharts()}
+
+function renderAnalysis(){let avg=records.length?records.reduce((a,r)=>a+r.score/r.max*100,0)/records.length:0,devs=records.filter(r=>r.deviation!==''&&r.deviation!=null),latest=devs.slice().sort((a,b)=>b.date.localeCompare(a.date))[0],bookPct=books.length?Math.round(books.reduce((a,b)=>a+b.done/b.total,0)/books.length*100):0,completed=tasks.filter(t=>t.completed).length,active=tasks.filter(t=>!t.completed).length;let subjectStats=['国語','数学','英語','社会','理科','その他'].map(s=>{let a=records.filter(r=>normalizeSubject(r.subject)===s);return {s,avg:a.length?a.reduce((v,r)=>v+r.score/r.max*100,0)/a.length:null,n:a.length}}).filter(x=>x.avg!==null).sort((a,b)=>a.avg-b.avg);let days14=new Set(effortLogs.filter(x=>{let d=(Date.now()-new Date(x.date+'T00:00:00').getTime())/86400000;return d>=0&&d<14}).map(x=>x.date)).size;$('analysisContent').innerHTML=`<div class="mini-grid"><div class="record"><h3>テスト平均</h3><p style="font-size:22px;color:#b0527d;font-weight:750">${records.length?avg.toFixed(1)+'%':'--'}</p></div><div class="record"><h3>参考書の平均進捗</h3><p style="font-size:22px;color:#b0527d;font-weight:750">${books.length?bookPct+'%':'--'}</p></div><div class="record"><h3>完了した課題</h3><p style="font-size:22px;color:#b0527d;font-weight:750">${completed}件</p></div><div class="record"><h3>最新の偏差値</h3><p style="font-size:22px;color:#b0527d;font-weight:750">${latest?esc(latest.deviation):'--'}</p></div><div class="record"><h3>進行中の課題</h3><p style="font-size:22px;color:#b0527d;font-weight:750">${active}件</p></div><div class="record"><h3>勉強記録がある日</h3><p style="font-size:22px;color:#b0527d;font-weight:750">${days14}/14日</p></div></div><h3 style="color:#a94f79;margin:18px 0 8px">♡ 教科別の得点率</h3>${subjectStats.length?subjectStats.map(x=>`<div class="meta">${x.s} · ${x.avg.toFixed(1)}%（${x.n}件）</div><div class="bar"><div class="fill" style="width:${x.avg}%"></div></div>`).join(''):'<p class="hint">テスト結果を登録すると教科別に表示するよ。</p>'}<p class="hint" style="margin-top:12px">得点率が低い教科は、次の復習候補として確認してね。テストの難易度や満点が異なる場合は単純比較できないことがあるよ。</p>`}
+function getTodayGoalProgress(){if(!dailyGoal)return 0;return effortLogs.filter(x=>x.date===todayKey()&&x.unit===dailyGoal.unit).reduce((n,x)=>n+(Number(x.amount)||0),0)}
+function renderDailyGoal(){if(!dailyGoal){$('dailyGoalSummary').textContent='今日の目標を設定してね ♡';return}$('dailyGoalAmount').value=dailyGoal.amount;$('dailyGoalUnit').value=dailyGoal.unit;let done=getTodayGoalProgress(),target=Number(dailyGoal.amount),complete=done>=target,over=done>target,extra=done-target,celebrationKey=`${todayKey()}-${target}-${dailyGoal.unit}`;if(complete){$('dailyGoalSummary').innerHTML=over?`<div class="goal-complete">🎀 今日の目標を超過達成！ 🎀<br>${target}${esc(dailyGoal.unit)}の目標に対して、${done}${esc(dailyGoal.unit)}まで進んだよ！<br>目標より${extra}${esc(dailyGoal.unit)}多く進めたね。すばらしい！ ♡</div>`:`<div class="goal-complete">🎀 今日の目標達成！ 🎀<br>${target}${esc(dailyGoal.unit)}をクリア！<br>今日もよくがんばったね。自分に花まる！ ♡</div>`;if(localStorage.getItem('dearMeDailyGoalCelebrated')!==celebrationKey)localStorage.setItem('dearMeDailyGoalCelebrated',celebrationKey)}else{$('dailyGoalSummary').textContent=`今日の目標：${target}${esc(dailyGoal.unit)} ♡　今日の記録：${done}${esc(dailyGoal.unit)}（あと${target-done}${esc(dailyGoal.unit)}）`}}
+$('dailyGoalForm').addEventListener('submit',e=>{e.preventDefault();let amount=Number($('dailyGoalAmount').value);if(!Number.isInteger(amount)||amount<1)return;dailyGoal={amount,unit:$('dailyGoalUnit').value};localStorage.setItem('dearMeDailyGoal',JSON.stringify(dailyGoal));renderDailyGoal()});
+function renderChance(){}
+
+
+document.querySelectorAll('.bottom-nav button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b===btn));document.querySelectorAll('.app-page').forEach(p=>p.classList.toggle('active',p.id==='page-'+btn.dataset.page));window.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'','#'+btn.dataset.page)}));
+function showPageFromHash(){let key=location.hash.replace('#','');if(!['home','study','record','exam','analysis'].includes(key))key='home';document.querySelectorAll('.app-page').forEach(p=>p.classList.toggle('active',p.id==='page-'+key));document.querySelectorAll('.bottom-nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===key))}
+window.addEventListener('hashchange',showPageFromHash);showPageFromHash();
+
+showRandomQuote();render();
+if("serviceWorker" in navigator && location.protocol!=="file:"){navigator.serviceWorker.register("./sw.js").catch(()=>{})}
+</script>
+<script>
+/* v6 enhancements: historical effort, multi-subject tests, study rounds, full editing */
+(function(){
+const subjects=['国語','数学','英語','社会','理科','その他'];
+const $=id=>document.getElementById(id);
+const save=(key,data)=>{try{localStorage.setItem(key,JSON.stringify(data));return true}catch(err){setBackupStatus('端末への保存に失敗したよ。すぐにバックアップを書き出してね。',true);alert('データを端末に保存できませんでした。ストレージ容量やブラウザ設定を確認し、バックアップを作成してください。');return false}};
+let effortRange='30', editingBookId=null, editingExamId=null, editingRecordGroup=null;
+let recordEditSubjects=[];
+const esc6=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Backup / restore: preserve the existing localStorage keys and payload formats.
+const backupKeys=['dearMeTasks','dearMeEffort','dearMeBooks','dearMeExams','dearMeRecords','dearMeDailyGoal'];
+function setBackupStatus(message,isError=false){const el=$('backupStatus');if(el){el.textContent=message;el.style.color=isError?'#b64252':'#81747c'}}
+function downloadBackup(label='manual'){
+  try{
+    const data={format:'dear-me-backup',version:1,createdAt:new Date().toISOString(),data:{}};
+    backupKeys.forEach(k=>{const raw=localStorage.getItem(k);data.data[k]=raw===null?null:JSON.parse(raw)});
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download=`dear-me-backup-${new Date().toISOString().slice(0,10)}-${label}.json`;
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    setBackupStatus('バックアップを書き出したよ。ファイルアプリなどに保存してね。');return true;
+  }catch(err){setBackupStatus('バックアップに失敗したよ。端末の空き容量やブラウザ設定を確認してね。',true);return false}
+}
+$('exportBackupBtn').addEventListener('click',()=>downloadBackup());
+$('importBackupBtn').addEventListener('click',()=>$('backupFileInput').click());
+$('backupFileInput').addEventListener('change',async e=>{
+  const file=e.target.files&&e.target.files[0];if(!file)return;
+  try{
+    const parsed=JSON.parse(await file.text());
+    if(parsed.format!=='dear-me-backup'||!parsed.data||backupKeys.some(k=>!(k in parsed.data)))throw new Error('format');
+    for(const k of backupKeys){const v=parsed.data[k];if(k==='dearMeDailyGoal'){if(v!==null&&(typeof v!=='object'||Array.isArray(v)))throw new Error('data')}else if(v!==null&&!Array.isArray(v))throw new Error('data')}
+    if(!confirm('現在のデータを、選んだバックアップの内容に置き換えるよ。復元前のデータもバックアップとして書き出す？')){e.target.value='';return}
+    if(!downloadBackup('before-restore')){alert('復元前バックアップを作れなかったので、復元を中止したよ。');e.target.value='';return}
+    backupKeys.forEach(k=>{const v=parsed.data[k];if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))});
+    tasks=parsed.data.dearMeTasks||[];effortLogs=parsed.data.dearMeEffort||[];books=parsed.data.dearMeBooks||[];exams=parsed.data.dearMeExams||[];records=parsed.data.dearMeRecords||[];dailyGoal=parsed.data.dearMeDailyGoal||null;
+    if(typeof window.render==='function')window.render();setBackupStatus('バックアップを復元したよ。画面の記録を確認してね。');
+  }catch(err){setBackupStatus('このファイルはDear me ♡の有効なバックアップとして読み込めなかったよ。データは変更していないよ。',true)}
+  e.target.value='';
+});
+// New progress logs carry a task ID. Legacy logs are intentionally left unlinked.
+function addLinkedTaskEffort(task,amount){if(!(amount>0))return;effortLogs.push({id:'effort-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),taskId:String(task.id),source:'task-progress',date:todayKey(),amount:Number(amount),unit:task.mode==='pages'?'ページ':(task.unit||'枚')});save('dearMeEffort',effortLogs)}
+function subtractLinkedTaskEffort(taskId,amount){let left=Number(amount)||0;for(let i=effortLogs.length-1;i>=0&&left>0;i--){const log=effortLogs[i];if(String(log.taskId)!==String(taskId))continue;const current=Number(log.amount)||0,take=Math.min(current,left);log.amount=current-take;left-=take;if(log.amount<=0)effortLogs.splice(i,1)}save('dearMeEffort',effortLogs)}
+window.updateProgress=function(id,v){const t=tasks.find(x=>String(x.id)===String(id));if(!t)return;const next=Math.max(0,Math.min(t.total,Number(v)||0)),delta=next-(Number(t.done)||0);if(delta>0){addLinkedTaskEffort(t,delta);t.praise=praiseMessages[Math.floor(Math.random()*praiseMessages.length)]}else if(delta<0){subtractLinkedTaskEffort(t.id,-delta);t.praise=''}t.done=next;t.completed=t.done===t.total;t.completedAt=t.completed?new Date().toISOString():null;saveTasks();renderAnalysis();renderDailyGoal()};
+window.toggleDone=function(id){const t=tasks.find(x=>String(x.id)===String(id));if(!t)return;window.updateProgress(id,t.completed?Math.max(0,t.total-1):t.total)};
+window.deleteTask=function(id){if(!confirm('この提出物と、この提出物に紐づく勉強記録を削除する？'))return;tasks=tasks.filter(x=>String(x.id)!==String(id));effortLogs=effortLogs.filter(x=>String(x.taskId)!==String(id));save('dearMeEffort',effortLogs);if(editing===id)resetForm();saveTasks();renderAnalysis();renderDailyGoal()};
+
+function ensureRounds(b){if(!Array.isArray(b.rounds)||!b.rounds.length)b.rounds=[{done:Number(b.done)||0,updatedAt:''}];if(!Number.isInteger(b.currentRound)||b.currentRound<0||b.currentRound>=b.rounds.length)b.currentRound=b.rounds.length-1;b.done=Number(b.rounds[b.currentRound].done)||0;}
+books.forEach(ensureRounds);
+// Historical study log controls
+const graph=$('effortGraph');
+graph.parentElement.insertAdjacentHTML('beforeend',`<div class="field"><label for="effortRange">表示する期間</label><select id="effortRange"><option value="7">過去7日</option><option value="30" selected>過去30日</option><option value="90">過去90日</option><option value="all">すべて</option><option value="custom">期間を指定</option></select></div><div id="effortCustom" class="mini-grid hidden"><div class="field"><label>開始日</label><input id="effortFrom" type="date"></div><div class="field"><label>終了日</label><input id="effortTo" type="date"></div></div><div class="task-list" id="effortHistory"></div>`);
+$('effortRange').addEventListener('change',e=>{effortRange=e.target.value;$('effortCustom').classList.toggle('hidden',effortRange!=='custom');renderGraph()});
+['effortFrom','effortTo'].forEach(id=>$(id).addEventListener('change',renderGraph));
+function localDateKey(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function inRange(date){if(effortRange==='all')return true;if(effortRange==='custom'){let f=$('effortFrom').value,t=$('effortTo').value;return (!f||date>=f)&&(!t||date<=t)}let n=Number(effortRange),now=new Date();now.setHours(0,0,0,0);let d=new Date(date+'T00:00:00');let diff=Math.floor((now-d)/86400000);return diff>=0&&diff<n}
+function renderHistory(){let arr=effortLogs.map((x,i)=>({...x,_i:i})).filter(x=>inRange(x.date)).sort((a,b)=>b.date.localeCompare(a.date)||b._i-a._i);$('effortHistory').innerHTML=arr.length?arr.map(x=>{const task=x.taskId?tasks.find(t=>String(t.id)===String(x.taskId)):null;return `<article class="record"><h3>${esc6(x.date)} · ${esc6(x.amount)}${esc6(x.unit||'単位')}</h3><p>${task?'提出物：'+esc6(task.name||'名前なしの提出物'):x.taskId?'削除済みの提出物に紐づく記録':'個別記録（旧データを含む）'}</p><div class="record-actions"><button class="btn secondary" onclick="editEffort(${x._i})">編集</button><button class="btn danger" onclick="deleteEffort(${x._i})">削除</button></div></article>`}).join(''):'<div class="empty">この期間の勉強記録はまだないよ ♡</div>'}
+window.editEffort=i=>{let x=effortLogs[i];if(!x)return;let d=prompt('記録日（YYYY-MM-DD）',x.date);if(d===null)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return alert('日付はYYYY-MM-DDで入力してね');let a=prompt('勉強量',String(x.amount));if(a===null)return;if(!Number.isFinite(Number(a))||Number(a)<0)return alert('0以上の数値を入力してね');let linked=x.taskId?tasks.find(t=>String(t.id)===String(x.taskId)):null;let nextAmount=Number(a),delta=nextAmount-(Number(x.amount)||0);if(linked){let nextDone=(Number(linked.done)||0)+delta;if(nextDone<0||nextDone>Number(linked.total))return alert('この変更ではプリントの進捗範囲を超えてしまうよ。量を調整してね。');linked.done=nextDone;linked.completed=linked.done===linked.total;linked.completedAt=linked.completed?new Date().toISOString():null;x.unit=linked.mode==='pages'?'ページ':(linked.unit||'枚')}else{let u=prompt('単位',x.unit||'単位');if(u===null)return;x.unit=u}x.date=d;x.amount=nextAmount;save('dearMeEffort',effortLogs);if(linked)saveTasks();renderGraph();renderAnalysis();renderDailyGoal()};
+window.deleteEffort=i=>{const x=effortLogs[i];if(!x||!confirm('この勉強記録を削除する？'+(x.taskId?' 紐づくプリントの進捗も戻すよ。':'')))return;const linked=x.taskId?tasks.find(t=>String(t.id)===String(x.taskId)):null;if(linked){linked.done=Math.max(0,(Number(linked.done)||0)-(Number(x.amount)||0));linked.completed=linked.done===linked.total;linked.completedAt=linked.completed?new Date().toISOString():null}effortLogs.splice(i,1);save('dearMeEffort',effortLogs);if(linked)saveTasks();renderGraph();renderAnalysis();renderDailyGoal()};
+window.renderGraph=function(){let today=new Date();today.setHours(0,0,0,0);let days=[];if(effortRange==='all'){let dates=[...new Set(effortLogs.map(x=>x.date))].filter(inRange).sort();days=dates.map(key=>({key,label:key.slice(5)}))}else if(effortRange==='custom'){let f=$('effortFrom').value,t=$('effortTo').value;if(f&&t){let d=new Date(f+'T00:00:00'),end=new Date(t+'T00:00:00');for(let i=0;d<=end&&i<366;i++,d.setDate(d.getDate()+1))days.push({key:localDateKey(d),label:localDateKey(d).slice(5)})}}else{let n=Number(effortRange);for(let i=n-1;i>=0;i--){let d=new Date(today);d.setDate(d.getDate()-i);days.push({key:[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),label:localDateKey(d).slice(5)})}}
+let sums=days.map(day=>effortLogs.filter(x=>x.date===day.key).reduce((a,x)=>a+(Number(x.amount)||0),0)),max=Math.max(1,...sums),total=sums.reduce((a,b)=>a+b,0);let graph=$('effortGraph');graph.style.display='grid';graph.style.height='145px';graph.style.width=days.length?`${days.length*34}px`:'100%';graph.style.gridTemplateColumns=`repeat(${Math.max(1,days.length)},30px)`;graph.style.gap='4px';let viewport=graph.parentElement;if(!viewport.classList.contains('effort-chart-viewport')){let wrap=document.createElement('div');wrap.className='effort-chart-viewport';graph.parentNode.insertBefore(wrap,graph);wrap.appendChild(graph)}graph.innerHTML=days.length?days.map((d,i)=>`<div title="${d.key}: ${sums[i]}" style="height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;width:30px;min-width:30px"><span style="font-size:9px;color:#8b7b85">${sums[i]||''}</span><div style="width:19px;height:${Math.max(3,sums[i]/max*90)}px;background:${sums[i]?'linear-gradient(180deg,#d995b4,#b0527d)':'#f0e6ec'};border-radius:7px 7px 3px 3px"></div><span class="effort-date-label">${esc6(d.label)}</span></div>`).join(''):'<div class="empty">選択した期間の記録はありません</div>';$('weeklyTotal').textContent='合計 '+total+' 単位';renderHistory()};
+// Books: round-based progress and edit all fields
+const bookForm=$('bookForm');bookForm.insertAdjacentHTML('beforeend','<button class="btn secondary hidden" id="cancelBookEdit" type="button" style="width:100%;margin-top:8px">編集をキャンセル</button>');
+$('cancelBookEdit').onclick=()=>{editingBookId=null;bookForm.reset();$('cancelBookEdit').classList.add('hidden');bookForm.querySelector('button[type=submit]').textContent='参考書を追加 ♡'};
+bookForm.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();let total=Number($('bookTotal').value);if(!Number.isInteger(total)||total<1)return alert('全体の量を1以上で入力してね');let old=books.find(x=>x.id===editingBookId);if(old){old.name=$('bookName').value.trim();old.subject=normalizeSubject($('bookSubject').value);old.unit=$('bookUnit').value;old.total=total;old.due=$('bookDue').value;ensureRounds(old);old.rounds[old.currentRound].done=Math.min(old.done,total);old.done=old.rounds[old.currentRound].done}else{books.unshift({id:String(Date.now()),name:$('bookName').value.trim(),subject:normalizeSubject($('bookSubject').value),unit:$('bookUnit').value,total,done:0,due:$('bookDue').value,rounds:[{done:0}],currentRound:0})}editingBookId=null;save('dearMeBooks',books);bookForm.reset();$('cancelBookEdit').classList.add('hidden');bookForm.querySelector('button[type=submit]').textContent='参考書を追加 ♡';renderBooks();renderAnalysis()},true);
+window.editBook=id=>{let b=books.find(x=>x.id===id);if(!b)return;editingBookId=id;$('bookName').value=b.name;$('bookSubject').value=normalizeSubject(b.subject);$('bookUnit').value=b.unit;$('bookTotal').value=b.total;$('bookDue').value=b.due||'';$('cancelBookEdit').classList.remove('hidden');bookForm.querySelector('button[type=submit]').textContent='変更を保存 ♡';bookForm.scrollIntoView({behavior:'smooth',block:'center'})};
+window.updateBook=function(id,v){let b=books.find(x=>x.id===id);if(!b)return;ensureRounds(b);b.rounds[b.currentRound].done=Math.max(0,Math.min(b.total,Number(v)||0));b.done=b.rounds[b.currentRound].done;save('dearMeBooks',books);renderBooks();renderAnalysis()};
+window.nextBookRound=id=>{let b=books.find(x=>x.id===id);if(!b)return;ensureRounds(b);if(!confirm(`${b.currentRound+1}周目を記録しました。${b.currentRound+2}周目を始める？`))return;b.rounds.push({done:0,updatedAt:new Date().toISOString()});b.currentRound=b.rounds.length-1;b.done=0;save('dearMeBooks',books);renderBooks();renderAnalysis()};
+window.renderBooks=function(){$('booksList').innerHTML=books.length?books.map(b=>{ensureRounds(b);let left=Math.max(0,b.total-b.done),days=daysLeft(b.due),pace=days>0?Math.ceil(left/days):left,pct=Math.round(b.done/b.total*100);return `<article class="task"><div class="task-top"><span class="category">${esc6(normalizeSubject(b.subject))} · ${esc6(b.unit)}</span><span class="status">${pct}%</span></div><h3>${esc6(b.name)}</h3><div class="meta">周回：<strong>${b.currentRound+1}周目</strong>（記録済み ${b.rounds.length}周）<br>今回の進捗：${b.done}/${b.total}${esc6(b.unit)}<br>目標終了日：${formatDateJP(b.due)}<br>${Number.isFinite(days)?(days<0?'目標日を過ぎています':days===0?'目標終了日：今日':'目標終了日まであと'+days+'日'):'目標終了日を設定してね'}<br>必要ペース：${days>0?pace+' '+esc6(b.unit)+'/日':'目標日未設定または経過'}</div><div class="bar"><div class="fill" style="width:${pct}%"></div></div><div class="field"><label>現在の${b.currentRound+1}周目の進捗</label><input type="number" min="0" max="${b.total}" value="${b.done}" onchange="updateBook('${b.id}',this.value)"></div><div class="meta">${b.rounds.map((r,i)=>`${i+1}周目：${r.done||0}/${b.total}${esc6(b.unit)}`).join(' · ')}</div><div class="task-actions"><button class="btn secondary" onclick="editBook('${b.id}')">✎ 編集</button><button class="btn primary" onclick="nextBookRound('${b.id}')">${b.currentRound+2}周目へ</button><button class="btn danger" onclick="deleteBook('${b.id}')">削除</button></div></article>`}).join(''):'<div class="empty">まだ参考書は登録されていないよ ♡</div>'};
+// Multi-subject test UI: one test group, independent score row for each selected subject
+const rf=$('recordForm');
+const oldSubjectField=$('recordSubject').closest('.field');const oldScoreFields=$('recordScore').closest('.mini-grid');const oldStats=$('recordDeviation').closest('.mini-grid');oldSubjectField.classList.add('hidden');oldScoreFields.classList.add('hidden');oldStats.classList.add('hidden');$('recordTarget').closest('.field').classList.add('hidden');[$('recordSubject'),$('recordScore'),$('recordMax'),$('recordDeviation'),$('recordRank'),$('recordTarget')].forEach(el=>{el.required=false;el.disabled=true});
+const multi=document.createElement('div');multi.innerHTML=`<div class="field"><label>受験した教科（複数選択OK）</label><div class="mode" id="multiSubjectChecks">${subjects.map(s=>`<label><input type="checkbox" value="${s}"> ${s}</label>`).join('')}</div><p class="hint">2教科・3教科など、受けた教科だけ選んでね。</p></div><div id="subjectScoreRows"></div>`;rf.insertBefore(multi,rf.querySelector('button[type=submit]'));
+function buildRows(selected,existing=[]){$('subjectScoreRows').innerHTML=selected.map(s=>{let r=existing.find(x=>normalizeSubject(x.subject)===s)||{};return `<div class="comparison-card" data-subject-row="${s}"><strong>${s}</strong><div class="mini-grid"><div class="field"><label>得点</label><input type="number" min="0" max="1000" data-k="score" value="${r.score??''}" required></div><div class="field"><label>満点</label><input type="number" min="1" max="1000" data-k="max" value="${r.max??100}" required></div><div class="field"><label>目標点（任意）</label><input type="number" min="0" max="1000" data-k="target" value="${r.target??''}"></div><div class="field"><label>偏差値（任意）</label><input type="number" min="0" max="100" step=".1" data-k="deviation" value="${r.deviation??''}"></div><div class="field"><label>順位（任意）</label><input type="number" min="1" data-k="rank" value="${r.rank??''}"></div></div></div>`}).join('')}
+$('multiSubjectChecks').addEventListener('change',()=>{let chosen=[...$('multiSubjectChecks').querySelectorAll('input:checked')].map(x=>x.value);buildRows(chosen)});
+function selectedSubjects(){return [...$('multiSubjectChecks').querySelectorAll('input:checked')].map(x=>x.value)}
+function resetRecordEditor(){editingRecordGroup=null;recordEditSubjects=[];rf.reset();$('recordMax').value=100;$('multiSubjectChecks').querySelectorAll('input').forEach(x=>x.checked=false);$('subjectScoreRows').innerHTML='';rf.querySelector('button[type=submit]').textContent='記録する ♡';let cancel=$('cancelRecordEdit');if(cancel)cancel.classList.add('hidden')}
+rf.insertAdjacentHTML('beforeend','<button class="btn secondary hidden" id="cancelRecordEdit" type="button" style="width:100%;margin-top:8px">編集をキャンセル</button>');$('cancelRecordEdit').onclick=resetRecordEditor;
+rf.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();let chosen=selectedSubjects();if(!$('recordName').value.trim()||!$('recordDate').value)return alert('テスト名と実施日を入力してね');if(!chosen.length)return alert('教科を1つ以上選択してね');let groupId=editingRecordGroup||('test-'+Date.now());let entries=[];for(let s of chosen){let row=document.querySelector(`[data-subject-row="${s}"]`);if(!row)return;let get=k=>row.querySelector(`[data-k="${k}"]`).value;let score=Number(get('score')),max=Number(get('max'));if(!Number.isFinite(score)||!Number.isFinite(max)||max<1||score<0||score>max)return alert(`${s}の得点と満点を確認してね`);entries.push({id:editingRecordGroup?undefined:`${groupId}-${s}`,groupId,name:$('recordName').value.trim(),date:$('recordDate').value,type:$('recordType').value,subject:s,score,max,target:get('target'),deviation:get('deviation'),rank:get('rank')})}if(editingRecordGroup)records=records.filter(r=>(r.groupId||r.id)!==editingRecordGroup);entries.forEach(x=>{if(!x.id)x.id=`${groupId}-${x.subject}`;records.unshift(x)});save('dearMeRecords',records);resetRecordEditor();renderRecords();renderAnalysis()},true);
+window.editRecordGroup=gid=>{let arr=records.filter(r=>(r.groupId||r.id)===gid);if(!arr.length)return;editingRecordGroup=gid;$('recordName').value=arr[0].name;$('recordDate').value=arr[0].date;$('recordType').value=arr[0].type||'定期テスト';let chosen=arr.map(r=>normalizeSubject(r.subject));$('multiSubjectChecks').querySelectorAll('input').forEach(x=>x.checked=chosen.includes(x.value));buildRows(chosen,arr);rf.querySelector('button[type=submit]').textContent='変更を保存 ♡';$('cancelRecordEdit').classList.remove('hidden');rf.scrollIntoView({behavior:'smooth',block:'center'})};
+window.deleteRecordGroup=gid=>{if(!confirm('このテスト記録を削除する？'))return;records=records.filter(r=>(r.groupId||r.id)!==gid);save('dearMeRecords',records);renderRecords();renderAnalysis()};
+window.renderRecords=function(){let groups={};records.forEach(r=>{let g=r.groupId||r.id;(groups[g]??=[]).push(r)});$('recordsList').innerHTML=Object.entries(groups).sort((a,b)=>b[1][0].date.localeCompare(a[1][0].date)).map(([gid,arr])=>{let first=arr[0];return `<article class="record"><h3>${esc6(first.name)} · ${esc6(first.type||'テスト')}</h3><p>${esc6(first.date)}　教科：${arr.map(r=>esc6(normalizeSubject(r.subject))).join('・')}</p>${arr.map(r=>`<p><strong>${esc6(normalizeSubject(r.subject))}</strong>：${r.score}/${r.max}（${Math.round(r.score/r.max*100)}%）${r.deviation!==''&&r.deviation!=null?' · 偏差値 '+esc6(r.deviation):''}${r.rank?' · '+esc6(r.rank)+'位':''}${r.target!==''&&r.target!=null?' · 目標との差 '+(r.score-Number(r.target)>0?'+':'')+(r.score-Number(r.target))+'点':''}</p>`).join('')}<div class="record-actions"><button class="btn secondary" onclick="editRecordGroup('${gid}')">✎ 編集</button><button class="btn danger" onclick="deleteRecordGroup('${gid}')">削除</button></div></article>`}).join('')||'<div class="empty">テスト結果を記録していこう ♡</div>';renderRecordCharts()};
+// Exam edit
+const ef=$('examForm');ef.insertAdjacentHTML('beforeend','<button class="btn secondary hidden" id="cancelExamEdit" type="button" style="width:100%;margin-top:8px">編集をキャンセル</button>');$('cancelExamEdit').onclick=()=>{editingExamId=null;ef.reset();$('cancelExamEdit').classList.add('hidden');ef.querySelector('button[type=submit]').textContent='志望校を登録 ♡'};
+ef.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation();let prior=exams.find(x=>x.id===editingExamId)||{};let obj={...prior,id:editingExamId||String(Date.now()),name:$('examName').value.trim(),date:$('examDate').value};if(editingExamId)exams=exams.map(x=>x.id===editingExamId?obj:x);else exams.unshift(obj);editingExamId=null;save('dearMeExams',exams);ef.reset();$('cancelExamEdit').classList.add('hidden');ef.querySelector('button[type=submit]').textContent='志望校を登録 ♡';renderExams();renderAnalysis()},true);
+window.editExam=id=>{let x=exams.find(y=>y.id===id);if(!x)return;editingExamId=id;$('examName').value=x.name;$('examDate').value=x.date;$('cancelExamEdit').classList.remove('hidden');ef.querySelector('button[type=submit]').textContent='変更を保存 ♡';ef.scrollIntoView({behavior:'smooth',block:'center'})};
+const oldRenderExams=renderExams;
+window.renderExams=function(){$('examList').innerHTML=exams.length?exams.map(x=>{let d=daysLeft(x.date);return `<article class="task"><div class="category">♡ TARGET SCHOOL</div><h3>${esc6(x.name)}</h3><div class="exam-card-grid"><div><small>入試日</small><strong>${formatDateJP(x.date)}</strong></div><div><small>カウントダウン</small><strong>${d<0?'日程経過':d===0?'本番当日':'あと'+d+'日'}</strong></div></div><div class="task-actions"><button class="btn secondary" onclick="editExam('${x.id}')">✎ 編集</button><button class="btn danger" onclick="deleteExam('${x.id}')">削除</button></div></article>`}).join(''):'<div class="empty">志望校が決まったら登録してね ♡</div>'};
+// Save hooks and initial render; keep all legacy storage keys untouched.
+const origRender=render;
+window.render=function(){renderTasks();renderBooks();renderExams();renderRecords();renderAnalysis();renderDailyGoal()};
+render();
+})();
+
+</script>
+
+<script id="dearme-organization">
+(function(){
+  const $=id=>document.getElementById(id);
+  const pageInfo={
+    home:['TODAY','今日のページ','今日の目標と、ここまでの積み重ねを確認しよう。'],
+    study:['STUDY SPACE','勉強を管理する','提出物・参考書・勉強記録をここにまとめるよ。'],
+    record:['TEST RECORD','テストの記録','結果を残して、前回からの変化を見返そう。'],
+    exam:['EXAM PLAN','志望校と受験計画','目標と入試日を整理しておこう。'],
+    analysis:['YOUR PROGRESS','学習の振り返り','記録から、今の自分の積み重ねを確認しよう。']
+  };
+  Object.entries(pageInfo).forEach(([key,info])=>{
+    const page=$('page-'+key);if(!page||page.querySelector('.page-heading'))return;
+    const head=document.createElement('header');head.className='page-heading';
+    head.innerHTML=`<div class="page-kicker">${info[0]}</div><h2>${info[1]}</h2><p>${info[2]}</p>`;
+    page.insertBefore(head,page.firstChild);
+  });
+  const study=$('page-study');
+  if(study){
+    const graph=$('effortGraph')?.closest('.panel');
+    const tasks=$('tasksSection');
+    const formPanel=$('formPanel');
+    const books=$('booksPanel');
+    const backup=$('backupPanel');
+    if(tasks)tasks.classList.add('study-task-area');
+    if(books&&tasks)tasks.after(books);
+    if(graph){graph.id='effortGraphPanel';if(books)books.after(graph);else if(tasks)tasks.after(graph);}
+    if(formPanel&&graph)graph.after(formPanel);
+    if(backup)study.appendChild(backup);
+  }
+  function disclosure(panel,form,label,initialOpen=false){
+    if(!panel||!form)return null;
+    const h=panel.querySelector(':scope > h2');
+    if(!h)return null;
+    const row=document.createElement('div');row.className='panel-heading-row';
+    h.parentNode.insertBefore(row,h);row.appendChild(h);
+    const btn=document.createElement('button');btn.type='button';btn.className='add-toggle';btn.textContent=initialOpen?'− 閉じる':label;btn.setAttribute('aria-expanded',String(initialOpen));
+    row.appendChild(btn);
+    form.classList.add('fold-content');
+    if(!initialOpen)form.classList.add('is-folded');
+    function setOpen(open){form.classList.toggle('is-folded',!open);btn.textContent=open?'− 閉じる':label;btn.setAttribute('aria-expanded',String(open));if(open)setTimeout(()=>form.scrollIntoView({behavior:'smooth',block:'nearest'}),60)}
+    btn.addEventListener('click',()=>setOpen(form.classList.contains('is-folded')));
+    return {open:()=>setOpen(true),close:()=>setOpen(false),button:btn};
+  }
+  const folds={};
+  folds.goal=disclosure($('dailyGoalPanel'),$('dailyGoalForm'),'＋ 目標を設定',false);
+  folds.task=disclosure($('formPanel'),$('taskForm'),'＋ 提出物を追加',false);
+  folds.book=disclosure($('booksPanel'),$('bookForm'),'＋ 参考書を追加',false);
+  folds.record=disclosure($('recordsPanel'),$('recordForm'),'＋ テストを追加',false);
+  folds.exam=disclosure($('examPanel'),$('examForm'),'＋ 志望校を追加',false);
+  // Keep backup controls compact; the data remains available and unchanged.
+  const backup=$('backupPanel');
+  if(backup){
+    const h=backup.querySelector(':scope > h2');
+    const details=[...backup.children].filter(el=>el!==h&&el.classList?.contains('section-note')===false);
+    const row=document.createElement('div');row.className='panel-heading-row';h.parentNode.insertBefore(row,h);row.appendChild(h);
+    const btn=document.createElement('button');btn.type='button';btn.className='add-toggle';btn.textContent='＋ 開く';btn.setAttribute('aria-expanded','false');row.appendChild(btn);
+    details.forEach(el=>el.classList.add('fold-content','is-folded'));
+    btn.addEventListener('click',()=>{const open=btn.getAttribute('aria-expanded')!=='true';details.forEach(el=>el.classList.toggle('is-folded',!open));btn.textContent=open?'− 閉じる':'＋ 開く';btn.setAttribute('aria-expanded',String(open))});
+  }
+  // Open the relevant form automatically when an existing item is edited.
+  [['editTask','task'],['editBook','book'],['editRecordGroup','record'],['editExam','exam']].forEach(([name,key])=>{
+    const original=window[name];if(typeof original!=='function'||!folds[key])return;
+    window[name]=function(...args){folds[key].open();return original.apply(this,args)};
+  });
+  // Give the task list a clear entry point to add a new item.
+  const taskHeading=$('tasksSection')?.querySelector('.task-heading');
+  if(taskHeading&&folds.task){
+    const quick=document.createElement('button');quick.type='button';quick.className='add-toggle';quick.textContent='＋ 追加';quick.addEventListener('click',()=>{folds.task.open();$('formPanel')?.scrollIntoView({behavior:'smooth',block:'start'})});taskHeading.appendChild(quick);
+  }
+  // Make the active page title update correctly when the user switches tabs.
+  document.querySelectorAll('.bottom-nav button').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('.app-page').forEach(p=>p.classList.toggle('active',p.id==='page-'+btn.dataset.page));
+  }));
+})();
+</script>
+
+</body></html>
