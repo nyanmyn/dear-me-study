@@ -10,7 +10,7 @@
 <meta content="Dear me ♡" name="apple-mobile-web-app-title"/>
 <link href="manifest.webmanifest" rel="manifest"/>
 <link href="icon-192.png" rel="apple-touch-icon"/>
-<title>Dear me ♡ v6.3</title>
+<title>Dear me ♡ v6.4</title>
 <style>
 :root{--pink:#b0527d;--rose:#d995b4;--pale:#faedf3;--paper:#fffafd;--ink:#352b32;--muted:#81747c;--line:#ead2dd;--gray:#f5f0f3;--green:#78977e}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;padding:env(safe-area-inset-top) 12px calc(28px + env(safe-area-inset-bottom))}
@@ -33,35 +33,75 @@ footer{text-align:center;color:#b48ba0;font-size:11px;padding:15px 0 4px}
 .chartline{height:9px;background:#f4e6ed;border-radius:99px;overflow:hidden;margin:6px 0}.chartline span{display:block;height:100%;background:#bf6590}.task-groups{display:flex;gap:7px;overflow-x:auto;padding:12px 0 2px}.task-groups button{white-space:nowrap;border:1px solid #efd6e2;background:#fff1f6;color:#a6537d;border-radius:99px;padding:8px 13px;font:inherit;font-size:12px;font-weight:700}.task-groups button.active{background:#b0527d;color:#fff;border-color:#b0527d}.praise-note{margin-top:10px;padding:9px 11px;border-radius:13px;background:#fff0f6;color:#a64d78;font-size:13px;font-weight:700;text-align:center}
 @media(min-width:560px){.app{padding:22px}.hero{padding:28px}.hero h1{font-size:36px}}
 
+/* Mobile form sizing fixes (especially iOS Safari date controls) */
+.app,.panel,.field,.mini-grid,.mini-grid>.field{min-width:0;max-width:100%}
+.mini-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+input[type="date"]{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding:10px 8px;font-size:16px;line-height:1.3}
+input[type="date"]::-webkit-date-and-time-value{min-height:1.3em;text-align:left}
+input[type="date"]::-webkit-calendar-picker-indicator{margin:0 1px 0 4px;flex:0 0 auto}
+@media(max-width:380px){.app{padding:9px}.panel{padding:13px}.mini-grid{gap:7px}input[type="date"]{padding-left:6px;padding-right:5px;font-size:15px}}
 .app-page{display:none;padding-bottom:78px}.app-page.active{display:block}.bottom-nav{position:fixed;z-index:50;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,680px);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:rgba(255,255,255,.97);border:1px solid #ead2dd;border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -5px 22px #9d5d7912}.bottom-nav button{border:0;background:transparent;color:#9c8290;border-radius:13px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit}.bottom-nav button span{font-size:21px;line-height:1.2}.bottom-nav button small{font-size:9px;font-weight:800;letter-spacing:.04em}.bottom-nav button.active{background:#fff0f6;color:#a64d78}.chart-panel{margin-top:12px}.effort-chart-viewport{width:100%;overflow-x:auto;overflow-y:hidden;padding:0 0 18px}.effort-chart-viewport #effortGraph{height:145px!important;align-items:end!important}.effort-date-label{display:block;font-size:9px;white-space:nowrap;line-height:1.1;color:#786c74;transform:rotate(-48deg);transform-origin:top center;margin-top:3px}.chance-hero{background:linear-gradient(145deg,#fff0f6,#fffafd);border:1px solid #e8c5d5;border-radius:18px;padding:16px;text-align:center;margin:12px 0}.chance-kicker{font-size:12px;font-weight:800;letter-spacing:.06em;color:#a6537d}.chance-big{font-size:21px;font-weight:850;color:#a64d78;line-height:1.4;margin:8px 0}.chance-explain{font-size:13px;color:#625660;line-height:1.7}.chance-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.chance-metrics>div{background:#fff;border:1px solid #efd6e2;border-radius:13px;padding:10px}.chance-metrics small{display:block;color:#81747c;font-size:11px}.chance-metrics strong{display:block;color:#a64d78;font-size:19px;margin-top:3px}.chart-panel h3{font-size:16px;color:#a94f79;margin:0 0 8px}.chart-scroll{overflow-x:auto}.line-chart{width:100%;min-width:280px;height:auto;display:block}.chart-legend{font-size:12px;color:#81747c;margin-top:6px}.comparison-card{background:#fff;border:1px solid #ecd5e0;border-radius:16px;padding:12px;margin-bottom:8px}.comparison-card strong{color:#a94f79}.chance-status{font-size:17px;font-weight:800;color:#a94f79;margin:7px 0}.chance-disclaimer{font-size:11px;line-height:1.6;color:#81747c;margin-top:9px}.unit-stepper{display:flex;gap:8px;align-items:center;margin:12px 0 0}.unit-stepper button{flex:1;min-height:44px;border:1px solid #e8c5d5;border-radius:14px;background:#fff0f6;color:#a64d78;font:inherit;font-weight:800}.unit-stepper button:disabled{opacity:.4}.unit-stepper .step-main{background:#b0527d;color:#fff;border-color:#b0527d}.goal-complete{background:#f7e8ef;border:1px solid #e8c5d5;border-radius:16px;padding:14px;text-align:center;color:#a64d78;font-weight:800;margin-top:10px}.exam-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.exam-card-grid>div{min-width:0;background:#fff;border:1px solid #efd6e2;border-radius:13px;padding:10px}.exam-card-grid small{display:block;color:#81747c;font-size:11px}.exam-card-grid strong{display:block;color:#a64d78;overflow-wrap:anywhere;margin-top:3px}
-
-/* iPhone Safari: 日付入力欄の表示崩れ対策 */
-.mini-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.field,
-.mini-grid > * {
-  min-width: 0;
-}
-
-input[type="date"] {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  height: 46px;
-  min-height: 46px;
-  box-sizing: border-box;
-  padding: 10px 8px;
-  font-size: 16px;
-  color: var(--ink);
-  background-color: #fff;
-  border: 1.5px solid #e3d3dc;
-  border-radius: 16px;
-}
-
 </style>
+
+<style id="dearme-layout-refresh">
+:root{--pink:#a94f78;--rose:#d995b4;--pale:#fff1f6;--paper:#fffafd;--ink:#352b32;--muted:#827680;--line:#eedbe4}
+body{background:#fff7fa;padding-left:10px;padding-right:10px}
+.app{max-width:720px;padding:clamp(12px,3vw,22px);border-color:#f0d8e3;border-radius:26px;box-shadow:0 8px 32px #9d5d7908}
+.hero{padding:18px 12px 16px;margin-bottom:16px;border:1px solid #f2dce6}
+.hero h1{font-size:clamp(25px,6vw,32px)}
+.hero p{font-size:13px;letter-spacing:.12em;margin:5px 0 8px}
+.decor{font-size:16px}
+.page-heading{padding:8px 3px 13px;margin:0 0 5px}
+.page-heading .page-kicker{font-size:10px;letter-spacing:.16em;font-weight:800;color:#bd829d;margin-bottom:5px}
+.page-heading h2{font-size:24px;line-height:1.25;margin:0;color:#493540;letter-spacing:.01em}
+.page-heading p{font-size:12px;line-height:1.65;color:#8b7d85;margin:6px 0 0}
+.panel{padding:16px;border-radius:20px;margin-bottom:12px;box-shadow:0 2px 10px #9d5d7908}
+.panel h2{font-size:17px;line-height:1.35;margin:0;color:#9f4e75}
+.section-note{font-size:12px;line-height:1.65;color:#887b83;margin:7px 0 12px}
+.panel-heading-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;min-width:0}
+.panel-heading-row h2{min-width:0;flex:1}
+.add-toggle{flex:0 0 auto;border:1px solid #e8c5d5;background:#fff1f6;color:#98496f;border-radius:999px;padding:8px 12px;min-height:38px;font:inherit;font-size:12px;font-weight:800;white-space:nowrap}
+.add-toggle:active{transform:scale(.98)}
+.fold-content.is-folded{display:none!important}
+.stats{gap:9px;margin-bottom:12px}
+.stat{min-height:82px;padding:12px 15px;border-radius:18px}
+.num{font-size:31px}
+.stat small{font-size:12px;margin-top:6px}
+.quote-card,.encourage{border-radius:19px;margin:12px 0;padding:16px 13px}
+.quote-en{font-size:19px}
+.task-heading{align-items:center;margin:3px 0 4px}
+.task-heading h2{font-size:17px!important;line-height:1.35}
+.task-groups{padding:10px 0 5px;gap:6px}
+.task-groups button{padding:8px 12px;border-radius:999px;background:#fff;border:1px solid #ecd5e0;color:#8d6e7e;font:inherit;font-size:12px;font-weight:700}
+.task-groups button.active{background:#a94f78;color:#fff;border-color:#a94f78}
+.task-list{gap:9px;margin-top:10px}
+.task{border:1px solid #edd5e0;border-radius:17px;padding:14px;box-shadow:0 2px 8px #9d5d7906}
+.task h3{font-size:15px;margin:9px 0 6px;line-height:1.45}
+.meta{font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+.task-actions{gap:6px;flex-wrap:wrap}
+.task-actions button{min-height:38px;border-radius:12px;padding:8px 10px;font-size:11px}
+.unit-stepper button{min-height:42px;border-radius:12px;font-size:12px}
+.record{border-radius:15px;padding:13px}
+.record h3{font-size:14px;line-height:1.4}
+.record p{line-height:1.65}
+input,select,textarea{border-radius:12px;min-height:44px;font-size:16px}
+.field{margin:10px 0}
+.field label{font-size:12px;margin-bottom:6px}
+.btn{min-height:42px;border-radius:13px;font-size:13px}
+.primary{border-radius:13px}
+.bottom-nav{width:min(100%,720px);padding-top:7px;border-radius:17px 17px 0 0;box-shadow:0 -5px 18px #9d5d7910}
+.bottom-nav button{min-height:44px}
+.bottom-nav button small{font-size:9px}
+#page-study #tasksSection{padding:14px 14px 16px!important;border:1px solid #f0e0e8;border-radius:20px;background:#fffafd;margin-bottom:12px}
+#page-study #booksPanel{margin-top:0!important}
+#page-study #effortGraphPanel{margin-top:0}
+#page-record .chart-panel{padding:13px;margin-top:12px}
+#page-record #recordsList{margin-top:12px}
+#backupPanel{background:#fff;border-style:dashed}
+#backupPanel .task-actions{margin-top:10px}
+@media(max-width:390px){.app{padding:10px;border-radius:20px}.panel{padding:13px}.page-heading h2{font-size:22px}.add-toggle{padding:7px 9px;font-size:11px}.task-actions button{font-size:10px;padding:8px}.stats{gap:7px}}
+</style>
+
 </head>
 <body>
 <main class="app"><div class="eyebrow">♡ STUDY PLANNER ♡</div>
@@ -77,7 +117,7 @@ input[type="date"] {
 
 
 <footer>made with love ♡ Dear me</footer>
-<section class="app-page active" id="page-home"><section class="stats"><div class="stat"><div class="num" id="activeCount">0</div><small>進行中 ♡</small></div><div class="stat done"><div class="num" id="doneCount">0</div><small>完了 🤍</small></div></section><section class="quote-card"><h2>♡ DAILY INSPIRATION ♡</h2><p class="quote-en" id="quoteEnglish">Even miracles take a little time.</p><p class="quote-ja" id="quoteJapanese">奇跡を起こすのにも、少し時間がかかるのよ。</p><p class="quote-foot">A little reminder for you ♡</p></section><section class="encourage"><h2>🎀 YOU CAN DO IT 🎀</h2><strong>休むことも、がんばることのひとつ。</strong><p>自分にやさしく、マイペースに 🎀</p></section><section class="panel" id="dailyGoalPanel"><h2>♡ TODAY'S GOAL</h2><p class="section-note">今日の小さな目標を決めよう。勉強時間ではなく、ページ数・問題数などの量で管理するよ。</p><form id="dailyGoalForm"><div class="mini-grid"><div class="field"><label for="dailyGoalAmount">今日の目標量</label><input id="dailyGoalAmount" max="9999" min="1" placeholder="例：10" required="" type="number"/></div><div class="field"><label for="dailyGoalUnit">単位</label><select id="dailyGoalUnit"><option>ページ</option><option>問</option><option>枚</option><option>単語</option><option>題</option><option>単元</option></select></div></div><button class="btn primary" type="submit">今日の目標を保存 ♡</button></form><div class="praise-note" id="dailyGoalSummary">今日の目標を設定してね ♡</div></section></section><section class="app-page" id="page-study"><section class="panel" id="formPanel">
+<section class="app-page active" id="page-home"><section class="stats"><div class="stat"><div class="num" id="activeCount">0</div><small>進行中 ♡</small></div><div class="stat done"><div class="num" id="doneCount">0</div><small>完了 🤍</small></div></section><section class="quote-card"><h2>♡ DAILY INSPIRATION ♡</h2><p class="quote-en" id="quoteEnglish">Even miracles take a little time.</p><p class="quote-ja" id="quoteJapanese">奇跡を起こすのにも、少し時間がかかるのよ。</p><p class="quote-foot">A little reminder for you ♡</p></section><section class="encourage"><h2>🎀 YOU CAN DO IT 🎀</h2><strong>休むことも、がんばることのひとつ。</strong><p>自分にやさしく、マイペースに 🎀</p></section><section class="panel" id="dailyGoalPanel"><h2>♡ TODAY'S GOAL</h2><p class="section-note">今日の小さな目標を決めよう。勉強時間ではなく、ページ数・問題数などの量で管理するよ。</p><form id="dailyGoalForm"><div class="mini-grid"><div class="field"><label for="dailyGoalAmount">今日の目標量</label><input id="dailyGoalAmount" max="9999" min="1" placeholder="例：10" required="" type="number"/></div><div class="field"><label for="dailyGoalUnit">単位</label><select id="dailyGoalUnit"><option>ページ</option><option>問</option><option>枚</option><option>単語</option><option>題</option><option>単元</option></select></div></div><button class="btn primary" type="submit">今日の目標を保存 ♡</button></form><div class="praise-note" id="dailyGoalSummary">今日の目標を設定してね ♡</div></section></section><section class="app-page" id="page-study"><section class="panel" id="backupPanel"><h2>♡ DATA BACKUP</h2><p class="section-note">勉強記録をファイルに保存したり、バックアップから戻したりできるよ。別端末への自動同期は、クラウド同期の実装後に対応するよ。</p><div class="task-actions"><button class="btn secondary" type="button" id="exportBackupBtn">バックアップを書き出す</button><button class="btn secondary" type="button" id="importBackupBtn">バックアップを復元</button></div><input id="backupFileInput" type="file" accept="application/json,.json" class="hidden"><p id="backupStatus" class="hint" role="status">端末内の保存に加えて、定期的にバックアップを作ってね。</p></section><section class="panel" id="formPanel">
 <h2>🎀 NEW TASK</h2><form id="taskForm">
 <div class="field"><label for="subject">教科</label><select id="subject"><option>国語</option><option>数学</option><option>英語</option><option>社会</option><option>理科</option><option>その他</option></select></div>
 <div class="field"><label for="taskName">提出物の名前</label><input id="taskName" maxlength="70" placeholder="例：国語ワーク（空欄でもOK）"/></div>
@@ -179,10 +219,47 @@ if("serviceWorker" in navigator && location.protocol!=="file:"){navigator.servic
 (function(){
 const subjects=['国語','数学','英語','社会','理科','その他'];
 const $=id=>document.getElementById(id);
-const save=(key,data)=>localStorage.setItem(key,JSON.stringify(data));
+const save=(key,data)=>{try{localStorage.setItem(key,JSON.stringify(data));return true}catch(err){setBackupStatus('端末への保存に失敗したよ。すぐにバックアップを書き出してね。',true);alert('データを端末に保存できませんでした。ストレージ容量やブラウザ設定を確認し、バックアップを作成してください。');return false}};
 let effortRange='30', editingBookId=null, editingExamId=null, editingRecordGroup=null;
 let recordEditSubjects=[];
 const esc6=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Backup / restore: preserve the existing localStorage keys and payload formats.
+const backupKeys=['dearMeTasks','dearMeEffort','dearMeBooks','dearMeExams','dearMeRecords','dearMeDailyGoal'];
+function setBackupStatus(message,isError=false){const el=$('backupStatus');if(el){el.textContent=message;el.style.color=isError?'#b64252':'#81747c'}}
+function downloadBackup(label='manual'){
+  try{
+    const data={format:'dear-me-backup',version:1,createdAt:new Date().toISOString(),data:{}};
+    backupKeys.forEach(k=>{const raw=localStorage.getItem(k);data.data[k]=raw===null?null:JSON.parse(raw)});
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download=`dear-me-backup-${new Date().toISOString().slice(0,10)}-${label}.json`;
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    setBackupStatus('バックアップを書き出したよ。ファイルアプリなどに保存してね。');return true;
+  }catch(err){setBackupStatus('バックアップに失敗したよ。端末の空き容量やブラウザ設定を確認してね。',true);return false}
+}
+$('exportBackupBtn').addEventListener('click',()=>downloadBackup());
+$('importBackupBtn').addEventListener('click',()=>$('backupFileInput').click());
+$('backupFileInput').addEventListener('change',async e=>{
+  const file=e.target.files&&e.target.files[0];if(!file)return;
+  try{
+    const parsed=JSON.parse(await file.text());
+    if(parsed.format!=='dear-me-backup'||!parsed.data||backupKeys.some(k=>!(k in parsed.data)))throw new Error('format');
+    for(const k of backupKeys){const v=parsed.data[k];if(k==='dearMeDailyGoal'){if(v!==null&&(typeof v!=='object'||Array.isArray(v)))throw new Error('data')}else if(v!==null&&!Array.isArray(v))throw new Error('data')}
+    if(!confirm('現在のデータを、選んだバックアップの内容に置き換えるよ。復元前のデータもバックアップとして書き出す？')){e.target.value='';return}
+    if(!downloadBackup('before-restore')){alert('復元前バックアップを作れなかったので、復元を中止したよ。');e.target.value='';return}
+    backupKeys.forEach(k=>{const v=parsed.data[k];if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))});
+    tasks=parsed.data.dearMeTasks||[];effortLogs=parsed.data.dearMeEffort||[];books=parsed.data.dearMeBooks||[];exams=parsed.data.dearMeExams||[];records=parsed.data.dearMeRecords||[];dailyGoal=parsed.data.dearMeDailyGoal||null;
+    if(typeof window.render==='function')window.render();setBackupStatus('バックアップを復元したよ。画面の記録を確認してね。');
+  }catch(err){setBackupStatus('このファイルはDear me ♡の有効なバックアップとして読み込めなかったよ。データは変更していないよ。',true)}
+  e.target.value='';
+});
+// New progress logs carry a task ID. Legacy logs are intentionally left unlinked.
+function addLinkedTaskEffort(task,amount){if(!(amount>0))return;effortLogs.push({id:'effort-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),taskId:String(task.id),source:'task-progress',date:todayKey(),amount:Number(amount),unit:task.mode==='pages'?'ページ':(task.unit||'枚')});save('dearMeEffort',effortLogs)}
+function subtractLinkedTaskEffort(taskId,amount){let left=Number(amount)||0;for(let i=effortLogs.length-1;i>=0&&left>0;i--){const log=effortLogs[i];if(String(log.taskId)!==String(taskId))continue;const current=Number(log.amount)||0,take=Math.min(current,left);log.amount=current-take;left-=take;if(log.amount<=0)effortLogs.splice(i,1)}save('dearMeEffort',effortLogs)}
+window.updateProgress=function(id,v){const t=tasks.find(x=>String(x.id)===String(id));if(!t)return;const next=Math.max(0,Math.min(t.total,Number(v)||0)),delta=next-(Number(t.done)||0);if(delta>0){addLinkedTaskEffort(t,delta);t.praise=praiseMessages[Math.floor(Math.random()*praiseMessages.length)]}else if(delta<0){subtractLinkedTaskEffort(t.id,-delta);t.praise=''}t.done=next;t.completed=t.done===t.total;t.completedAt=t.completed?new Date().toISOString():null;saveTasks();renderAnalysis();renderDailyGoal()};
+window.toggleDone=function(id){const t=tasks.find(x=>String(x.id)===String(id));if(!t)return;window.updateProgress(id,t.completed?Math.max(0,t.total-1):t.total)};
+window.deleteTask=function(id){if(!confirm('この提出物と、この提出物に紐づく勉強記録を削除する？'))return;tasks=tasks.filter(x=>String(x.id)!==String(id));effortLogs=effortLogs.filter(x=>String(x.taskId)!==String(id));save('dearMeEffort',effortLogs);if(editing===id)resetForm();saveTasks();renderAnalysis();renderDailyGoal()};
+
 function ensureRounds(b){if(!Array.isArray(b.rounds)||!b.rounds.length)b.rounds=[{done:Number(b.done)||0,updatedAt:''}];if(!Number.isInteger(b.currentRound)||b.currentRound<0||b.currentRound>=b.rounds.length)b.currentRound=b.rounds.length-1;b.done=Number(b.rounds[b.currentRound].done)||0;}
 books.forEach(ensureRounds);
 // Historical study log controls
@@ -192,9 +269,9 @@ $('effortRange').addEventListener('change',e=>{effortRange=e.target.value;$('eff
 ['effortFrom','effortTo'].forEach(id=>$(id).addEventListener('change',renderGraph));
 function localDateKey(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function inRange(date){if(effortRange==='all')return true;if(effortRange==='custom'){let f=$('effortFrom').value,t=$('effortTo').value;return (!f||date>=f)&&(!t||date<=t)}let n=Number(effortRange),now=new Date();now.setHours(0,0,0,0);let d=new Date(date+'T00:00:00');let diff=Math.floor((now-d)/86400000);return diff>=0&&diff<n}
-function renderHistory(){let arr=effortLogs.map((x,i)=>({...x,_i:i})).filter(x=>inRange(x.date)).sort((a,b)=>b.date.localeCompare(a.date)||b._i-a._i);$('effortHistory').innerHTML=arr.length?arr.map(x=>`<article class="record"><h3>${esc6(x.date)} · ${esc6(x.amount)}${esc6(x.unit||'単位')}</h3><div class="record-actions"><button class="btn secondary" onclick="editEffort(${x._i})">編集</button><button class="btn danger" onclick="deleteEffort(${x._i})">削除</button></div></article>`).join(''):'<div class="empty">この期間の勉強記録はまだないよ ♡</div>'}
-window.editEffort=i=>{let x=effortLogs[i];if(!x)return;let d=prompt('記録日（YYYY-MM-DD）',x.date);if(d===null)return;if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(d))return alert('日付はYYYY-MM-DDで入力してね');let a=prompt('勉強量',String(x.amount));if(a===null)return;if(!Number.isFinite(Number(a))||Number(a)<0)return alert('0以上の数値を入力してね');let u=prompt('単位',x.unit||'単位');if(u===null)return;x.date=d;x.amount=Number(a);x.unit=u;save('dearMeEffort',effortLogs);renderGraph()};
-window.deleteEffort=i=>{if(!confirm('この勉強記録を削除する？'))return;effortLogs.splice(i,1);save('dearMeEffort',effortLogs);renderGraph();renderAnalysis()};
+function renderHistory(){let arr=effortLogs.map((x,i)=>({...x,_i:i})).filter(x=>inRange(x.date)).sort((a,b)=>b.date.localeCompare(a.date)||b._i-a._i);$('effortHistory').innerHTML=arr.length?arr.map(x=>{const task=x.taskId?tasks.find(t=>String(t.id)===String(x.taskId)):null;return `<article class="record"><h3>${esc6(x.date)} · ${esc6(x.amount)}${esc6(x.unit||'単位')}</h3><p>${task?'提出物：'+esc6(task.name||'名前なしの提出物'):x.taskId?'削除済みの提出物に紐づく記録':'個別記録（旧データを含む）'}</p><div class="record-actions"><button class="btn secondary" onclick="editEffort(${x._i})">編集</button><button class="btn danger" onclick="deleteEffort(${x._i})">削除</button></div></article>`}).join(''):'<div class="empty">この期間の勉強記録はまだないよ ♡</div>'}
+window.editEffort=i=>{let x=effortLogs[i];if(!x)return;let d=prompt('記録日（YYYY-MM-DD）',x.date);if(d===null)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return alert('日付はYYYY-MM-DDで入力してね');let a=prompt('勉強量',String(x.amount));if(a===null)return;if(!Number.isFinite(Number(a))||Number(a)<0)return alert('0以上の数値を入力してね');let linked=x.taskId?tasks.find(t=>String(t.id)===String(x.taskId)):null;let nextAmount=Number(a),delta=nextAmount-(Number(x.amount)||0);if(linked){let nextDone=(Number(linked.done)||0)+delta;if(nextDone<0||nextDone>Number(linked.total))return alert('この変更ではプリントの進捗範囲を超えてしまうよ。量を調整してね。');linked.done=nextDone;linked.completed=linked.done===linked.total;linked.completedAt=linked.completed?new Date().toISOString():null;x.unit=linked.mode==='pages'?'ページ':(linked.unit||'枚')}else{let u=prompt('単位',x.unit||'単位');if(u===null)return;x.unit=u}x.date=d;x.amount=nextAmount;save('dearMeEffort',effortLogs);if(linked)saveTasks();renderGraph();renderAnalysis();renderDailyGoal()};
+window.deleteEffort=i=>{const x=effortLogs[i];if(!x||!confirm('この勉強記録を削除する？'+(x.taskId?' 紐づくプリントの進捗も戻すよ。':'')))return;const linked=x.taskId?tasks.find(t=>String(t.id)===String(x.taskId)):null;if(linked){linked.done=Math.max(0,(Number(linked.done)||0)-(Number(x.amount)||0));linked.completed=linked.done===linked.total;linked.completedAt=linked.completed?new Date().toISOString():null}effortLogs.splice(i,1);save('dearMeEffort',effortLogs);if(linked)saveTasks();renderGraph();renderAnalysis();renderDailyGoal()};
 window.renderGraph=function(){let today=new Date();today.setHours(0,0,0,0);let days=[];if(effortRange==='all'){let dates=[...new Set(effortLogs.map(x=>x.date))].filter(inRange).sort();days=dates.map(key=>({key,label:key.slice(5)}))}else if(effortRange==='custom'){let f=$('effortFrom').value,t=$('effortTo').value;if(f&&t){let d=new Date(f+'T00:00:00'),end=new Date(t+'T00:00:00');for(let i=0;d<=end&&i<366;i++,d.setDate(d.getDate()+1))days.push({key:localDateKey(d),label:localDateKey(d).slice(5)})}}else{let n=Number(effortRange);for(let i=n-1;i>=0;i--){let d=new Date(today);d.setDate(d.getDate()-i);days.push({key:[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),label:localDateKey(d).slice(5)})}}
 let sums=days.map(day=>effortLogs.filter(x=>x.date===day.key).reduce((a,x)=>a+(Number(x.amount)||0),0)),max=Math.max(1,...sums),total=sums.reduce((a,b)=>a+b,0);let graph=$('effortGraph');graph.style.display='grid';graph.style.height='145px';graph.style.width=days.length?`${days.length*34}px`:'100%';graph.style.gridTemplateColumns=`repeat(${Math.max(1,days.length)},30px)`;graph.style.gap='4px';let viewport=graph.parentElement;if(!viewport.classList.contains('effort-chart-viewport')){let wrap=document.createElement('div');wrap.className='effort-chart-viewport';graph.parentNode.insertBefore(wrap,graph);wrap.appendChild(graph)}graph.innerHTML=days.length?days.map((d,i)=>`<div title="${d.key}: ${sums[i]}" style="height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;width:30px;min-width:30px"><span style="font-size:9px;color:#8b7b85">${sums[i]||''}</span><div style="width:19px;height:${Math.max(3,sums[i]/max*90)}px;background:${sums[i]?'linear-gradient(180deg,#d995b4,#b0527d)':'#f0e6ec'};border-radius:7px 7px 3px 3px"></div><span class="effort-date-label">${esc6(d.label)}</span></div>`).join(''):'<div class="empty">選択した期間の記録はありません</div>';$('weeklyTotal').textContent='合計 '+total+' 単位';renderHistory()};
 // Books: round-based progress and edit all fields
@@ -231,4 +308,81 @@ render();
 })();
 
 </script>
+
+<script id="dearme-organization">
+(function(){
+  const $=id=>document.getElementById(id);
+  const pageInfo={
+    home:['TODAY','今日のページ','今日の目標と、ここまでの積み重ねを確認しよう。'],
+    study:['STUDY SPACE','勉強を管理する','提出物・参考書・勉強記録をここにまとめるよ。'],
+    record:['TEST RECORD','テストの記録','結果を残して、前回からの変化を見返そう。'],
+    exam:['EXAM PLAN','志望校と受験計画','目標と入試日を整理しておこう。'],
+    analysis:['YOUR PROGRESS','学習の振り返り','記録から、今の自分の積み重ねを確認しよう。']
+  };
+  Object.entries(pageInfo).forEach(([key,info])=>{
+    const page=$('page-'+key);if(!page||page.querySelector('.page-heading'))return;
+    const head=document.createElement('header');head.className='page-heading';
+    head.innerHTML=`<div class="page-kicker">${info[0]}</div><h2>${info[1]}</h2><p>${info[2]}</p>`;
+    page.insertBefore(head,page.firstChild);
+  });
+  const study=$('page-study');
+  if(study){
+    const graph=$('effortGraph')?.closest('.panel');
+    const tasks=$('tasksSection');
+    const formPanel=$('formPanel');
+    const books=$('booksPanel');
+    const backup=$('backupPanel');
+    if(tasks)tasks.classList.add('study-task-area');
+    if(books&&tasks)tasks.after(books);
+    if(graph){graph.id='effortGraphPanel';if(books)books.after(graph);else if(tasks)tasks.after(graph);}
+    if(formPanel&&graph)graph.after(formPanel);
+    if(backup)study.appendChild(backup);
+  }
+  function disclosure(panel,form,label,initialOpen=false){
+    if(!panel||!form)return null;
+    const h=panel.querySelector(':scope > h2');
+    if(!h)return null;
+    const row=document.createElement('div');row.className='panel-heading-row';
+    h.parentNode.insertBefore(row,h);row.appendChild(h);
+    const btn=document.createElement('button');btn.type='button';btn.className='add-toggle';btn.textContent=initialOpen?'− 閉じる':label;btn.setAttribute('aria-expanded',String(initialOpen));
+    row.appendChild(btn);
+    form.classList.add('fold-content');
+    if(!initialOpen)form.classList.add('is-folded');
+    function setOpen(open){form.classList.toggle('is-folded',!open);btn.textContent=open?'− 閉じる':label;btn.setAttribute('aria-expanded',String(open));if(open)setTimeout(()=>form.scrollIntoView({behavior:'smooth',block:'nearest'}),60)}
+    btn.addEventListener('click',()=>setOpen(form.classList.contains('is-folded')));
+    return {open:()=>setOpen(true),close:()=>setOpen(false),button:btn};
+  }
+  const folds={};
+  folds.goal=disclosure($('dailyGoalPanel'),$('dailyGoalForm'),'＋ 目標を設定',false);
+  folds.task=disclosure($('formPanel'),$('taskForm'),'＋ 提出物を追加',false);
+  folds.book=disclosure($('booksPanel'),$('bookForm'),'＋ 参考書を追加',false);
+  folds.record=disclosure($('recordsPanel'),$('recordForm'),'＋ テストを追加',false);
+  folds.exam=disclosure($('examPanel'),$('examForm'),'＋ 志望校を追加',false);
+  // Keep backup controls compact; the data remains available and unchanged.
+  const backup=$('backupPanel');
+  if(backup){
+    const h=backup.querySelector(':scope > h2');
+    const details=[...backup.children].filter(el=>el!==h&&el.classList?.contains('section-note')===false);
+    const row=document.createElement('div');row.className='panel-heading-row';h.parentNode.insertBefore(row,h);row.appendChild(h);
+    const btn=document.createElement('button');btn.type='button';btn.className='add-toggle';btn.textContent='＋ 開く';btn.setAttribute('aria-expanded','false');row.appendChild(btn);
+    details.forEach(el=>el.classList.add('fold-content','is-folded'));
+    btn.addEventListener('click',()=>{const open=btn.getAttribute('aria-expanded')!=='true';details.forEach(el=>el.classList.toggle('is-folded',!open));btn.textContent=open?'− 閉じる':'＋ 開く';btn.setAttribute('aria-expanded',String(open))});
+  }
+  // Open the relevant form automatically when an existing item is edited.
+  [['editTask','task'],['editBook','book'],['editRecordGroup','record'],['editExam','exam']].forEach(([name,key])=>{
+    const original=window[name];if(typeof original!=='function'||!folds[key])return;
+    window[name]=function(...args){folds[key].open();return original.apply(this,args)};
+  });
+  // Give the task list a clear entry point to add a new item.
+  const taskHeading=$('tasksSection')?.querySelector('.task-heading');
+  if(taskHeading&&folds.task){
+    const quick=document.createElement('button');quick.type='button';quick.className='add-toggle';quick.textContent='＋ 追加';quick.addEventListener('click',()=>{folds.task.open();$('formPanel')?.scrollIntoView({behavior:'smooth',block:'start'})});taskHeading.appendChild(quick);
+  }
+  // Make the active page title update correctly when the user switches tabs.
+  document.querySelectorAll('.bottom-nav button').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('.app-page').forEach(p=>p.classList.toggle('active',p.id==='page-'+btn.dataset.page));
+  }));
+})();
+</script>
+
 </body></html>
